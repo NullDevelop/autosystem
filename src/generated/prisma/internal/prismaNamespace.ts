@@ -2255,6 +2255,8 @@ export const BudgetScalarFieldEnum = {
   checklist: 'checklist',
   signature: 'signature',
   signedAt: 'signedAt',
+  signedIp: 'signedIp',
+  signedUserAgent: 'signedUserAgent',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   organizationId: 'organizationId'
@@ -2326,6 +2328,8 @@ export const ServiceOrderScalarFieldEnum = {
   observacoes: 'observacoes',
   signature: 'signature',
   signedAt: 'signedAt',
+  signedIp: 'signedIp',
+  signedUserAgent: 'signedUserAgent',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   organizationId: 'organizationId'

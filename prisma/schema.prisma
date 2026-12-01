@@ -217,6 +217,9 @@ model Budget {
 
   signature String?   @db.Text
   signedAt  DateTime?
+  // evidência da assinatura pública: de onde e com qual navegador foi feita
+  signedIp        String?
+  signedUserAgent String?
 
   photos BudgetPhoto[]
 
@@ -328,6 +331,9 @@ model ServiceOrder {
 
   signature String?   @db.Text
   signedAt  DateTime?
+  // evidência da assinatura pública: de onde e com qual navegador foi feita
+  signedIp        String?
+  signedUserAgent String?
 
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt

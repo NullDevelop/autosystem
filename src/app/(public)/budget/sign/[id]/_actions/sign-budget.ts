@@ -1,16 +1,32 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { isValidSignature } from "@/lib/files";
 import { prisma } from "@/lib/prisma";
+import { rateLimit } from "@/lib/rate-limit";
+import { getSignatureEvidence } from "@/lib/signature-evidence";
 
 export async function signBudget(budgetId: string, signatureBase64: string) {
+  if (!isValidSignature(signatureBase64)) {
+    return { success: false, error: "Assinatura inválida" };
+  }
+  const limit = await rateLimit(`sign:budget:${budgetId}`, {
+    limit: 10,
+    windowSeconds: 3600,
+  });
+  if (!limit.allowed) {
+    return { success: false, error: "Muitas tentativas. Tente mais tarde." };
+  }
+
   try {
+    const evidence = await getSignatureEvidence();
     // Só assina orçamento pendente e ainda não assinado (o link é público)
     const signed = await prisma.budget.updateMany({
       where: { id: budgetId, signedAt: null, status: "pending" },
       data: {
         signature: signatureBase64,
         signedAt: new Date(),
+        ...evidence,
         status: "aproved",
       },
     });

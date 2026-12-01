@@ -53,6 +53,8 @@ export type BudgetMinAggregateOutputType = {
   fuelLevel: string | null
   signature: string | null
   signedAt: Date | null
+  signedIp: string | null
+  signedUserAgent: string | null
   createdAt: Date | null
   updatedAt: Date | null
   organizationId: string | null
@@ -71,6 +73,8 @@ export type BudgetMaxAggregateOutputType = {
   fuelLevel: string | null
   signature: string | null
   signedAt: Date | null
+  signedIp: string | null
+  signedUserAgent: string | null
   createdAt: Date | null
   updatedAt: Date | null
   organizationId: string | null
@@ -90,6 +94,8 @@ export type BudgetCountAggregateOutputType = {
   checklist: number
   signature: number
   signedAt: number
+  signedIp: number
+  signedUserAgent: number
   createdAt: number
   updatedAt: number
   organizationId: number
@@ -124,6 +130,8 @@ export type BudgetMinAggregateInputType = {
   fuelLevel?: true
   signature?: true
   signedAt?: true
+  signedIp?: true
+  signedUserAgent?: true
   createdAt?: true
   updatedAt?: true
   organizationId?: true
@@ -142,6 +150,8 @@ export type BudgetMaxAggregateInputType = {
   fuelLevel?: true
   signature?: true
   signedAt?: true
+  signedIp?: true
+  signedUserAgent?: true
   createdAt?: true
   updatedAt?: true
   organizationId?: true
@@ -161,6 +171,8 @@ export type BudgetCountAggregateInputType = {
   checklist?: true
   signature?: true
   signedAt?: true
+  signedIp?: true
+  signedUserAgent?: true
   createdAt?: true
   updatedAt?: true
   organizationId?: true
@@ -267,6 +279,8 @@ export type BudgetGroupByOutputType = {
   checklist: runtime.JsonValue | null
   signature: string | null
   signedAt: Date | null
+  signedIp: string | null
+  signedUserAgent: string | null
   createdAt: Date
   updatedAt: Date
   organizationId: string | null
@@ -309,6 +323,8 @@ export type BudgetWhereInput = {
   checklist?: Prisma.JsonNullableFilter<"Budget">
   signature?: Prisma.StringNullableFilter<"Budget"> | string | null
   signedAt?: Prisma.DateTimeNullableFilter<"Budget"> | Date | string | null
+  signedIp?: Prisma.StringNullableFilter<"Budget"> | string | null
+  signedUserAgent?: Prisma.StringNullableFilter<"Budget"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
   organizationId?: Prisma.StringNullableFilter<"Budget"> | string | null
@@ -335,6 +351,8 @@ export type BudgetOrderByWithRelationInput = {
   checklist?: Prisma.SortOrderInput | Prisma.SortOrder
   signature?: Prisma.SortOrderInput | Prisma.SortOrder
   signedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  signedIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -364,6 +382,8 @@ export type BudgetWhereUniqueInput = Prisma.AtLeast<{
   checklist?: Prisma.JsonNullableFilter<"Budget">
   signature?: Prisma.StringNullableFilter<"Budget"> | string | null
   signedAt?: Prisma.DateTimeNullableFilter<"Budget"> | Date | string | null
+  signedIp?: Prisma.StringNullableFilter<"Budget"> | string | null
+  signedUserAgent?: Prisma.StringNullableFilter<"Budget"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
   organizationId?: Prisma.StringNullableFilter<"Budget"> | string | null
@@ -390,6 +410,8 @@ export type BudgetOrderByWithAggregationInput = {
   checklist?: Prisma.SortOrderInput | Prisma.SortOrder
   signature?: Prisma.SortOrderInput | Prisma.SortOrder
   signedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  signedIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -417,6 +439,8 @@ export type BudgetScalarWhereWithAggregatesInput = {
   checklist?: Prisma.JsonNullableWithAggregatesFilter<"Budget">
   signature?: Prisma.StringNullableWithAggregatesFilter<"Budget"> | string | null
   signedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Budget"> | Date | string | null
+  signedIp?: Prisma.StringNullableWithAggregatesFilter<"Budget"> | string | null
+  signedUserAgent?: Prisma.StringNullableWithAggregatesFilter<"Budget"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Budget"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Budget"> | Date | string
   organizationId?: Prisma.StringNullableWithAggregatesFilter<"Budget"> | string | null
@@ -434,6 +458,8 @@ export type BudgetCreateInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutBudgetsInput
@@ -459,6 +485,8 @@ export type BudgetUncheckedCreateInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -480,6 +508,8 @@ export type BudgetUpdateInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutBudgetsNestedInput
@@ -505,6 +535,8 @@ export type BudgetUncheckedUpdateInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -528,6 +560,8 @@ export type BudgetCreateManyInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -545,6 +579,8 @@ export type BudgetUpdateManyMutationInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -563,6 +599,8 @@ export type BudgetUncheckedUpdateManyInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -592,6 +630,8 @@ export type BudgetCountOrderByAggregateInput = {
   checklist?: Prisma.SortOrder
   signature?: Prisma.SortOrder
   signedAt?: Prisma.SortOrder
+  signedIp?: Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -617,6 +657,8 @@ export type BudgetMaxOrderByAggregateInput = {
   fuelLevel?: Prisma.SortOrder
   signature?: Prisma.SortOrder
   signedAt?: Prisma.SortOrder
+  signedIp?: Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -635,6 +677,8 @@ export type BudgetMinOrderByAggregateInput = {
   fuelLevel?: Prisma.SortOrder
   signature?: Prisma.SortOrder
   signedAt?: Prisma.SortOrder
+  signedIp?: Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -873,6 +917,8 @@ export type BudgetCreateWithoutOrganizationInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutBudgetsInput
@@ -897,6 +943,8 @@ export type BudgetUncheckedCreateWithoutOrganizationInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.BudgetItemUncheckedCreateNestedManyWithoutBudgetInput
@@ -948,6 +996,8 @@ export type BudgetScalarWhereInput = {
   checklist?: Prisma.JsonNullableFilter<"Budget">
   signature?: Prisma.StringNullableFilter<"Budget"> | string | null
   signedAt?: Prisma.DateTimeNullableFilter<"Budget"> | Date | string | null
+  signedIp?: Prisma.StringNullableFilter<"Budget"> | string | null
+  signedUserAgent?: Prisma.StringNullableFilter<"Budget"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Budget"> | Date | string
   organizationId?: Prisma.StringNullableFilter<"Budget"> | string | null
@@ -965,6 +1015,8 @@ export type BudgetCreateWithoutCustomerInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   vehicle: Prisma.VehicleCreateNestedOneWithoutBudgetsInput
@@ -988,6 +1040,8 @@ export type BudgetUncheckedCreateWithoutCustomerInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1035,6 +1089,8 @@ export type BudgetCreateWithoutVehicleInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutBudgetsInput
@@ -1058,6 +1114,8 @@ export type BudgetUncheckedCreateWithoutVehicleInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1105,6 +1163,8 @@ export type BudgetCreateWithoutPhotosInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutBudgetsInput
@@ -1129,6 +1189,8 @@ export type BudgetUncheckedCreateWithoutPhotosInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1165,6 +1227,8 @@ export type BudgetUpdateWithoutPhotosInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutBudgetsNestedInput
@@ -1189,6 +1253,8 @@ export type BudgetUncheckedUpdateWithoutPhotosInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1209,6 +1275,8 @@ export type BudgetCreateWithoutItemsInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutBudgetsInput
@@ -1233,6 +1301,8 @@ export type BudgetUncheckedCreateWithoutItemsInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1269,6 +1339,8 @@ export type BudgetUpdateWithoutItemsInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutBudgetsNestedInput
@@ -1293,6 +1365,8 @@ export type BudgetUncheckedUpdateWithoutItemsInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1313,6 +1387,8 @@ export type BudgetCreateWithoutServiceOrderInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutBudgetsInput
@@ -1337,6 +1413,8 @@ export type BudgetUncheckedCreateWithoutServiceOrderInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1373,6 +1451,8 @@ export type BudgetUpdateWithoutServiceOrderInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutBudgetsNestedInput
@@ -1397,6 +1477,8 @@ export type BudgetUncheckedUpdateWithoutServiceOrderInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1417,6 +1499,8 @@ export type BudgetCreateWithoutNotificationsInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutBudgetsInput
@@ -1441,6 +1525,8 @@ export type BudgetUncheckedCreateWithoutNotificationsInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1477,6 +1563,8 @@ export type BudgetUpdateWithoutNotificationsInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutBudgetsNestedInput
@@ -1501,6 +1589,8 @@ export type BudgetUncheckedUpdateWithoutNotificationsInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1523,6 +1613,8 @@ export type BudgetCreateManyOrganizationInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1539,6 +1631,8 @@ export type BudgetUpdateWithoutOrganizationInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutBudgetsNestedInput
@@ -1563,6 +1657,8 @@ export type BudgetUncheckedUpdateWithoutOrganizationInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.BudgetItemUncheckedUpdateManyWithoutBudgetNestedInput
@@ -1585,6 +1681,8 @@ export type BudgetUncheckedUpdateManyWithoutOrganizationInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1602,6 +1700,8 @@ export type BudgetCreateManyCustomerInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1619,6 +1719,8 @@ export type BudgetUpdateWithoutCustomerInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vehicle?: Prisma.VehicleUpdateOneRequiredWithoutBudgetsNestedInput
@@ -1642,6 +1744,8 @@ export type BudgetUncheckedUpdateWithoutCustomerInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1664,6 +1768,8 @@ export type BudgetUncheckedUpdateManyWithoutCustomerInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1682,6 +1788,8 @@ export type BudgetCreateManyVehicleInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1699,6 +1807,8 @@ export type BudgetUpdateWithoutVehicleInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutBudgetsNestedInput
@@ -1722,6 +1832,8 @@ export type BudgetUncheckedUpdateWithoutVehicleInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1744,6 +1856,8 @@ export type BudgetUncheckedUpdateManyWithoutVehicleInput = {
   checklist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1812,6 +1926,8 @@ export type BudgetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   checklist?: boolean
   signature?: boolean
   signedAt?: boolean
+  signedIp?: boolean
+  signedUserAgent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organizationId?: boolean
@@ -1839,6 +1955,8 @@ export type BudgetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   checklist?: boolean
   signature?: boolean
   signedAt?: boolean
+  signedIp?: boolean
+  signedUserAgent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organizationId?: boolean
@@ -1861,6 +1979,8 @@ export type BudgetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   checklist?: boolean
   signature?: boolean
   signedAt?: boolean
+  signedIp?: boolean
+  signedUserAgent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organizationId?: boolean
@@ -1883,12 +2003,14 @@ export type BudgetSelectScalar = {
   checklist?: boolean
   signature?: boolean
   signedAt?: boolean
+  signedIp?: boolean
+  signedUserAgent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organizationId?: boolean
 }
 
-export type BudgetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "vehicleId" | "itemsAmount" | "laborValue" | "totalAmount" | "status" | "observacoes" | "kilometers" | "fuelLevel" | "checklist" | "signature" | "signedAt" | "createdAt" | "updatedAt" | "organizationId", ExtArgs["result"]["budget"]>
+export type BudgetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "vehicleId" | "itemsAmount" | "laborValue" | "totalAmount" | "status" | "observacoes" | "kilometers" | "fuelLevel" | "checklist" | "signature" | "signedAt" | "signedIp" | "signedUserAgent" | "createdAt" | "updatedAt" | "organizationId", ExtArgs["result"]["budget"]>
 export type BudgetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>
@@ -1935,6 +2057,8 @@ export type $BudgetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     checklist: runtime.JsonValue | null
     signature: string | null
     signedAt: Date | null
+    signedIp: string | null
+    signedUserAgent: string | null
     createdAt: Date
     updatedAt: Date
     organizationId: string | null
@@ -2381,6 +2505,8 @@ export interface BudgetFieldRefs {
   readonly checklist: Prisma.FieldRef<"Budget", 'Json'>
   readonly signature: Prisma.FieldRef<"Budget", 'String'>
   readonly signedAt: Prisma.FieldRef<"Budget", 'DateTime'>
+  readonly signedIp: Prisma.FieldRef<"Budget", 'String'>
+  readonly signedUserAgent: Prisma.FieldRef<"Budget", 'String'>
   readonly createdAt: Prisma.FieldRef<"Budget", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Budget", 'DateTime'>
   readonly organizationId: Prisma.FieldRef<"Budget", 'String'>

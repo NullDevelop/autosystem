@@ -315,7 +315,11 @@ export function ServiceOrderPDF({ budget }: ServiceOrderPDFProps) {
               </Text>
             </View>
             {items.map((item) => (
-              <View key={item.id || item.productId} style={styles.tableRow} wrap={false}>
+              <View
+                key={item.id || item.productId}
+                style={styles.tableRow}
+                wrap={false}
+              >
                 <Text
                   style={[styles.tableCell, { flex: 4, fontWeight: "bold" }]}
                 >
@@ -393,8 +397,14 @@ export function ServiceOrderPDF({ budget }: ServiceOrderPDFProps) {
                   style={{ width: 100, height: 40 }}
                 />
                 <Text style={{ fontSize: 6, color: "#94A3B8", marginTop: 4 }}>
-                  IP: {serviceOrder.id.substring(0, 12)} • Data:{" "}
-                  {serviceOrder.signedAt ? format(new Date(serviceOrder.signedAt), "dd/MM/yyyy HH:mm") : ""}
+                  Cód.: {serviceOrder.id.substring(0, 12)} • Data:{" "}
+                  {serviceOrder.signedAt
+                    ? format(
+                        new Date(serviceOrder.signedAt),
+                        "dd/MM/yyyy HH:mm",
+                      )
+                    : ""}
+                  {serviceOrder.signedIp ? ` • IP: ${serviceOrder.signedIp}` : ""}
                 </Text>
               </View>
             ) : (

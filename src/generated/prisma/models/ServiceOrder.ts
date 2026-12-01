@@ -50,6 +50,8 @@ export type ServiceOrderMinAggregateOutputType = {
   observacoes: string | null
   signature: string | null
   signedAt: Date | null
+  signedIp: string | null
+  signedUserAgent: string | null
   createdAt: Date | null
   updatedAt: Date | null
   organizationId: string | null
@@ -67,6 +69,8 @@ export type ServiceOrderMaxAggregateOutputType = {
   observacoes: string | null
   signature: string | null
   signedAt: Date | null
+  signedIp: string | null
+  signedUserAgent: string | null
   createdAt: Date | null
   updatedAt: Date | null
   organizationId: string | null
@@ -84,6 +88,8 @@ export type ServiceOrderCountAggregateOutputType = {
   observacoes: number
   signature: number
   signedAt: number
+  signedIp: number
+  signedUserAgent: number
   createdAt: number
   updatedAt: number
   organizationId: number
@@ -115,6 +121,8 @@ export type ServiceOrderMinAggregateInputType = {
   observacoes?: true
   signature?: true
   signedAt?: true
+  signedIp?: true
+  signedUserAgent?: true
   createdAt?: true
   updatedAt?: true
   organizationId?: true
@@ -132,6 +140,8 @@ export type ServiceOrderMaxAggregateInputType = {
   observacoes?: true
   signature?: true
   signedAt?: true
+  signedIp?: true
+  signedUserAgent?: true
   createdAt?: true
   updatedAt?: true
   organizationId?: true
@@ -149,6 +159,8 @@ export type ServiceOrderCountAggregateInputType = {
   observacoes?: true
   signature?: true
   signedAt?: true
+  signedIp?: true
+  signedUserAgent?: true
   createdAt?: true
   updatedAt?: true
   organizationId?: true
@@ -253,6 +265,8 @@ export type ServiceOrderGroupByOutputType = {
   observacoes: string | null
   signature: string | null
   signedAt: Date | null
+  signedIp: string | null
+  signedUserAgent: string | null
   createdAt: Date
   updatedAt: Date
   organizationId: string | null
@@ -293,6 +307,8 @@ export type ServiceOrderWhereInput = {
   observacoes?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
   signature?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
   signedAt?: Prisma.DateTimeNullableFilter<"ServiceOrder"> | Date | string | null
+  signedIp?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
+  signedUserAgent?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ServiceOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ServiceOrder"> | Date | string
   organizationId?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
@@ -317,6 +333,8 @@ export type ServiceOrderOrderByWithRelationInput = {
   observacoes?: Prisma.SortOrderInput | Prisma.SortOrder
   signature?: Prisma.SortOrderInput | Prisma.SortOrder
   signedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  signedIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -344,6 +362,8 @@ export type ServiceOrderWhereUniqueInput = Prisma.AtLeast<{
   observacoes?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
   signature?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
   signedAt?: Prisma.DateTimeNullableFilter<"ServiceOrder"> | Date | string | null
+  signedIp?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
+  signedUserAgent?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ServiceOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ServiceOrder"> | Date | string
   organizationId?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
@@ -368,6 +388,8 @@ export type ServiceOrderOrderByWithAggregationInput = {
   observacoes?: Prisma.SortOrderInput | Prisma.SortOrder
   signature?: Prisma.SortOrderInput | Prisma.SortOrder
   signedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  signedIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -393,6 +415,8 @@ export type ServiceOrderScalarWhereWithAggregatesInput = {
   observacoes?: Prisma.StringNullableWithAggregatesFilter<"ServiceOrder"> | string | null
   signature?: Prisma.StringNullableWithAggregatesFilter<"ServiceOrder"> | string | null
   signedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ServiceOrder"> | Date | string | null
+  signedIp?: Prisma.StringNullableWithAggregatesFilter<"ServiceOrder"> | string | null
+  signedUserAgent?: Prisma.StringNullableWithAggregatesFilter<"ServiceOrder"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ServiceOrder"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ServiceOrder"> | Date | string
   organizationId?: Prisma.StringNullableWithAggregatesFilter<"ServiceOrder"> | string | null
@@ -407,6 +431,8 @@ export type ServiceOrderCreateInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   budget: Prisma.BudgetCreateNestedOneWithoutServiceOrderInput
@@ -430,6 +456,8 @@ export type ServiceOrderUncheckedCreateInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -447,6 +475,8 @@ export type ServiceOrderUpdateInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   budget?: Prisma.BudgetUpdateOneRequiredWithoutServiceOrderNestedInput
@@ -470,6 +500,8 @@ export type ServiceOrderUncheckedUpdateInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -490,6 +522,8 @@ export type ServiceOrderCreateManyInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -504,6 +538,8 @@ export type ServiceOrderUpdateManyMutationInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -520,6 +556,8 @@ export type ServiceOrderUncheckedUpdateManyInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -552,6 +590,8 @@ export type ServiceOrderCountOrderByAggregateInput = {
   observacoes?: Prisma.SortOrder
   signature?: Prisma.SortOrder
   signedAt?: Prisma.SortOrder
+  signedIp?: Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -575,6 +615,8 @@ export type ServiceOrderMaxOrderByAggregateInput = {
   observacoes?: Prisma.SortOrder
   signature?: Prisma.SortOrder
   signedAt?: Prisma.SortOrder
+  signedIp?: Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -592,6 +634,8 @@ export type ServiceOrderMinOrderByAggregateInput = {
   observacoes?: Prisma.SortOrder
   signature?: Prisma.SortOrder
   signedAt?: Prisma.SortOrder
+  signedIp?: Prisma.SortOrder
+  signedUserAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -825,6 +869,8 @@ export type ServiceOrderCreateWithoutOrganizationInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   budget: Prisma.BudgetCreateNestedOneWithoutServiceOrderInput
@@ -847,6 +893,8 @@ export type ServiceOrderUncheckedCreateWithoutOrganizationInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.ServiceOrderItemUncheckedCreateNestedManyWithoutServiceOrderInput
@@ -895,6 +943,8 @@ export type ServiceOrderScalarWhereInput = {
   observacoes?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
   signature?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
   signedAt?: Prisma.DateTimeNullableFilter<"ServiceOrder"> | Date | string | null
+  signedIp?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
+  signedUserAgent?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ServiceOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ServiceOrder"> | Date | string
   organizationId?: Prisma.StringNullableFilter<"ServiceOrder"> | string | null
@@ -909,6 +959,8 @@ export type ServiceOrderCreateWithoutCustomerInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   budget: Prisma.BudgetCreateNestedOneWithoutServiceOrderInput
@@ -930,6 +982,8 @@ export type ServiceOrderUncheckedCreateWithoutCustomerInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -973,6 +1027,8 @@ export type ServiceOrderCreateWithoutVehicleInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   budget: Prisma.BudgetCreateNestedOneWithoutServiceOrderInput
@@ -994,6 +1050,8 @@ export type ServiceOrderUncheckedCreateWithoutVehicleInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1037,6 +1095,8 @@ export type ServiceOrderCreateWithoutBudgetInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutServiceOrdersInput
@@ -1058,6 +1118,8 @@ export type ServiceOrderUncheckedCreateWithoutBudgetInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1091,6 +1153,8 @@ export type ServiceOrderUpdateWithoutBudgetInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutServiceOrdersNestedInput
@@ -1112,6 +1176,8 @@ export type ServiceOrderUncheckedUpdateWithoutBudgetInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1129,6 +1195,8 @@ export type ServiceOrderCreateWithoutItemsInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   budget: Prisma.BudgetCreateNestedOneWithoutServiceOrderInput
@@ -1151,6 +1219,8 @@ export type ServiceOrderUncheckedCreateWithoutItemsInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1183,6 +1253,8 @@ export type ServiceOrderUpdateWithoutItemsInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   budget?: Prisma.BudgetUpdateOneRequiredWithoutServiceOrderNestedInput
@@ -1205,6 +1277,8 @@ export type ServiceOrderUncheckedUpdateWithoutItemsInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1221,6 +1295,8 @@ export type ServiceOrderCreateWithoutTransactionInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   budget: Prisma.BudgetCreateNestedOneWithoutServiceOrderInput
@@ -1243,6 +1319,8 @@ export type ServiceOrderUncheckedCreateWithoutTransactionInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1275,6 +1353,8 @@ export type ServiceOrderUpdateWithoutTransactionInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   budget?: Prisma.BudgetUpdateOneRequiredWithoutServiceOrderNestedInput
@@ -1297,6 +1377,8 @@ export type ServiceOrderUncheckedUpdateWithoutTransactionInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1313,6 +1395,8 @@ export type ServiceOrderCreateWithoutNotificationsInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   budget: Prisma.BudgetCreateNestedOneWithoutServiceOrderInput
@@ -1335,6 +1419,8 @@ export type ServiceOrderUncheckedCreateWithoutNotificationsInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1367,6 +1453,8 @@ export type ServiceOrderUpdateWithoutNotificationsInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   budget?: Prisma.BudgetUpdateOneRequiredWithoutServiceOrderNestedInput
@@ -1389,6 +1477,8 @@ export type ServiceOrderUncheckedUpdateWithoutNotificationsInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1408,6 +1498,8 @@ export type ServiceOrderCreateManyOrganizationInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1421,6 +1513,8 @@ export type ServiceOrderUpdateWithoutOrganizationInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   budget?: Prisma.BudgetUpdateOneRequiredWithoutServiceOrderNestedInput
@@ -1443,6 +1537,8 @@ export type ServiceOrderUncheckedUpdateWithoutOrganizationInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.ServiceOrderItemUncheckedUpdateManyWithoutServiceOrderNestedInput
@@ -1462,6 +1558,8 @@ export type ServiceOrderUncheckedUpdateManyWithoutOrganizationInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1477,6 +1575,8 @@ export type ServiceOrderCreateManyCustomerInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1491,6 +1591,8 @@ export type ServiceOrderUpdateWithoutCustomerInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   budget?: Prisma.BudgetUpdateOneRequiredWithoutServiceOrderNestedInput
@@ -1512,6 +1614,8 @@ export type ServiceOrderUncheckedUpdateWithoutCustomerInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1531,6 +1635,8 @@ export type ServiceOrderUncheckedUpdateManyWithoutCustomerInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1547,6 +1653,8 @@ export type ServiceOrderCreateManyVehicleInput = {
   observacoes?: string | null
   signature?: string | null
   signedAt?: Date | string | null
+  signedIp?: string | null
+  signedUserAgent?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationId?: string | null
@@ -1561,6 +1669,8 @@ export type ServiceOrderUpdateWithoutVehicleInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   budget?: Prisma.BudgetUpdateOneRequiredWithoutServiceOrderNestedInput
@@ -1582,6 +1692,8 @@ export type ServiceOrderUncheckedUpdateWithoutVehicleInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1601,6 +1713,8 @@ export type ServiceOrderUncheckedUpdateManyWithoutVehicleInput = {
   observacoes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signedUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1658,6 +1772,8 @@ export type ServiceOrderSelect<ExtArgs extends runtime.Types.Extensions.Internal
   observacoes?: boolean
   signature?: boolean
   signedAt?: boolean
+  signedIp?: boolean
+  signedUserAgent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organizationId?: boolean
@@ -1683,6 +1799,8 @@ export type ServiceOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   observacoes?: boolean
   signature?: boolean
   signedAt?: boolean
+  signedIp?: boolean
+  signedUserAgent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organizationId?: boolean
@@ -1704,6 +1822,8 @@ export type ServiceOrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   observacoes?: boolean
   signature?: boolean
   signedAt?: boolean
+  signedIp?: boolean
+  signedUserAgent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organizationId?: boolean
@@ -1725,12 +1845,14 @@ export type ServiceOrderSelectScalar = {
   observacoes?: boolean
   signature?: boolean
   signedAt?: boolean
+  signedIp?: boolean
+  signedUserAgent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organizationId?: boolean
 }
 
-export type ServiceOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "budgetId" | "customerId" | "vehicleId" | "itemsAmount" | "laborValue" | "totalAmount" | "status" | "observacoes" | "signature" | "signedAt" | "createdAt" | "updatedAt" | "organizationId", ExtArgs["result"]["serviceOrder"]>
+export type ServiceOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "budgetId" | "customerId" | "vehicleId" | "itemsAmount" | "laborValue" | "totalAmount" | "status" | "observacoes" | "signature" | "signedAt" | "signedIp" | "signedUserAgent" | "createdAt" | "updatedAt" | "organizationId", ExtArgs["result"]["serviceOrder"]>
 export type ServiceOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   budget?: boolean | Prisma.BudgetDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -1777,6 +1899,8 @@ export type $ServiceOrderPayload<ExtArgs extends runtime.Types.Extensions.Intern
     observacoes: string | null
     signature: string | null
     signedAt: Date | null
+    signedIp: string | null
+    signedUserAgent: string | null
     createdAt: Date
     updatedAt: Date
     organizationId: string | null
@@ -2221,6 +2345,8 @@ export interface ServiceOrderFieldRefs {
   readonly observacoes: Prisma.FieldRef<"ServiceOrder", 'String'>
   readonly signature: Prisma.FieldRef<"ServiceOrder", 'String'>
   readonly signedAt: Prisma.FieldRef<"ServiceOrder", 'DateTime'>
+  readonly signedIp: Prisma.FieldRef<"ServiceOrder", 'String'>
+  readonly signedUserAgent: Prisma.FieldRef<"ServiceOrder", 'String'>
   readonly createdAt: Prisma.FieldRef<"ServiceOrder", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ServiceOrder", 'DateTime'>
   readonly organizationId: Prisma.FieldRef<"ServiceOrder", 'String'>

@@ -308,7 +308,11 @@ export function BudgetPDF({ budget }: BudgetPDFProps) {
               </Text>
             </View>
             {budget.items.map((item) => (
-              <View key={item.id || item.productId} style={styles.tableRow} wrap={false}>
+              <View
+                key={item.id || item.productId}
+                style={styles.tableRow}
+                wrap={false}
+              >
                 <Text
                   style={[styles.tableCell, { flex: 4, fontWeight: "bold" }]}
                 >
@@ -396,8 +400,11 @@ export function BudgetPDF({ budget }: BudgetPDFProps) {
                   style={{ width: 100, height: 40 }}
                 />
                 <Text style={{ fontSize: 6, color: "#94A3B8", marginTop: 4 }}>
-                  IP: {budget.id.substring(0, 12)} • Data:{" "}
-                  {budget.signedAt ? format(new Date(budget.signedAt), "dd/MM/yyyy HH:mm") : ""}
+                  Cód.: {budget.id.substring(0, 12)} • Data:{" "}
+                  {budget.signedAt
+                    ? format(new Date(budget.signedAt), "dd/MM/yyyy HH:mm")
+                    : ""}
+                  {budget.signedIp ? ` • IP: ${budget.signedIp}` : ""}
                 </Text>
               </View>
             ) : (

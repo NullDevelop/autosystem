@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
-import { join, normalize } from "node:path";
+import { join } from "node:path";
 import { NextResponse } from "next/server";
+import { resolveOrgFilePath } from "@/lib/files";
 import { getSession } from "@/lib/getSession";
 import { prisma } from "@/lib/prisma";
 
@@ -29,16 +30,15 @@ export async function GET(
       return NextResponse.json({ error: "Acesso negado" }, { status: 403 });
     }
 
-    // Normaliza o caminho para evitar Path Traversal (escape com ..)
-    const safePath = normalize(join(...pathParts)).replace(
-      /^(\.\.(\/|\\))+/,
-      "",
-    );
+    // O arquivo precisa ficar dentro da pasta da PRÓPRIA oficina: um ".." não
+    // pode levar para storage/<outra oficina>/
     const storageDir = join(process.cwd(), "storage");
-    const filePath = join(storageDir, safePath);
-
-    // Garante que o arquivo está dentro da pasta storage
-    if (!filePath.startsWith(storageDir)) {
+    const filePath = resolveOrgFilePath(
+      storageDir,
+      orgSlug,
+      pathParts.slice(1),
+    );
+    if (!filePath) {
       return NextResponse.json({ error: "Acesso negado" }, { status: 403 });
     }
 

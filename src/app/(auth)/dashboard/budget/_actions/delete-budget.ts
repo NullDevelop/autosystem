@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { deleteStoredFiles } from "@/lib/files";
 import { getSession } from "@/lib/getSession";
 import { prisma } from "@/lib/prisma";
 
@@ -19,7 +20,7 @@ export async function deleteBudget(budgetId: string) {
         id: budgetId,
         organizationId: orgId,
       },
-      include: { serviceOrder: true },
+      include: { serviceOrder: true, photos: { select: { url: true } } },
     });
 
     if (!budget) {
@@ -37,6 +38,9 @@ export async function deleteBudget(budgetId: string) {
     await prisma.budget.delete({
       where: { id: budgetId },
     });
+
+    // fotos de veículo são dados pessoais: saem do disco junto com o orçamento
+    await deleteStoredFiles(budget.photos.map((photo) => photo.url));
 
     revalidatePath("/dashboard/budget");
 
