@@ -11,10 +11,9 @@ const daysAgo = (n: number) => new Date(Date.now() - n * 24 * 60 * 60 * 1000);
 const daysAhead = (n: number) => new Date(Date.now() + n * 24 * 60 * 60 * 1000);
 
 async function main() {
-  const user = await prisma.user.findUnique({
-    where: { email: "demo@autosystem.dev" },
-  });
-  if (!user) throw new Error("Usuário demo não encontrado. Rode o setup antes.");
+  const email = process.env.SEED_EMAIL || "demo@autosystem.dev";
+  const user = await prisma.user.findUnique({ where: { email } });
+  if (!user) throw new Error(`Usuário ${email} não encontrado. Crie a conta antes.`);
 
   const member = await prisma.member.findFirst({ where: { userId: user.id } });
   if (!member) throw new Error("Membership não encontrado.");

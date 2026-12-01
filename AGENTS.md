@@ -177,3 +177,16 @@ Todos os componentes devem espelhar a implementação limpa da biblioteca Shadcn
    - Pense primeiro na experiência em uma tela de 375px (iPhone padrão) antes de projetar para telas de 1920px.
 5. **Mantenha todos os componentes em `src/components/ui/` agnósticos ao conteúdo do negócio:**
    - Nenhuma menção a "veículo", "cliente", "oficina" ou classes fixas de largura dentro dos arquivos de UI base.
+
+---
+
+## 7. Banco de Dados & Migrations (Prisma)
+
+**Regra obrigatória:** toda mudança em `prisma/schema.prisma` deve vir acompanhada de uma migration versionada em `prisma/migrations/`. Nunca altere o banco só com `prisma db push` nem deixe o schema à frente das migrations.
+
+1. **Banco de desenvolvimento:** `npx prisma migrate dev --name <descricao_curta>` cria a migration e aplica. Em seguida rode `npx prisma generate` se o client não for atualizado automaticamente.
+2. **Banco remoto ou de produção:** `npx prisma migrate deploy`. Nunca use `migrate dev` ou `migrate reset` contra ele, porque podem pedir para apagar os dados.
+3. **Antes de aplicar, leia o SQL gerado.** Qualquer `DROP`, `ALTER ... TYPE` ou remoção de coluna precisa de confirmação explícita do dono do projeto.
+4. **Se o `migrate dev` pedir reset, pare.** Não confirme. Gere o SQL com `npx prisma migrate diff --from-schema <antigo> --to-schema prisma/schema.prisma --script`, revise e aplique com `migrate deploy`.
+5. Commite o `migration.sql` junto com a mudança do schema. Não edite migrations já aplicadas; crie uma nova.
+6. A migration `20260101000000_baseline` representa o schema existente antes de adotar o Migrate e foi marcada como aplicada com `migrate resolve`. Não a reaplique.
