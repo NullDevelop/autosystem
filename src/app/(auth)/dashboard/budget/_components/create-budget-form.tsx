@@ -864,13 +864,17 @@ export function CreateBudgetForm({
                         </h4>
                         <div className="space-y-2 text-xs">
                           <div className="flex justify-between">
-                            <span className="text-muted-foreground">Cliente:</span>
+                            <span className="text-muted-foreground">
+                              Cliente:
+                            </span>
                             <span className="font-bold text-foreground">
                               {customers.find((c) => c.id === customerId)?.name}
                             </span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-muted-foreground">Veículo:</span>
+                            <span className="text-muted-foreground">
+                              Veículo:
+                            </span>
                             <span className="font-bold text-foreground">
                               {
                                 filteredVehicles.find((v) => v.id === vehicleId)
@@ -896,7 +900,9 @@ export function CreateBudgetForm({
                         </h4>
                         <div className="space-y-2 text-xs">
                           <div className="flex justify-between">
-                            <span className="text-muted-foreground">Subtotal:</span>
+                            <span className="text-muted-foreground">
+                              Subtotal:
+                            </span>
                             <span className="font-bold text-foreground">
                               {new Intl.NumberFormat("pt-BR", {
                                 style: "currency",

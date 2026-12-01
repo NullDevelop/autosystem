@@ -75,21 +75,15 @@ export function PDFServiceOrderDownloadButton({
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              Confirmar Ordem de Serviço
-            </AlertDialogTitle>
+            <AlertDialogTitle>Confirmar Ordem de Serviço</AlertDialogTitle>
             <AlertDialogDescription>
               Ao confirmar, o orçamento será automaticamente aprovado e uma nova
               Ordem de Serviço será criada. Esta ação não pode ser revertida.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>
-              Cancelar
-            </AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleCreateServiceOrder}
-            >
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={handleCreateServiceOrder}>
               Confirmar
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -18,7 +18,7 @@ import { EmptyState } from "@/components/app/empty-state";
 import { PageHeader } from "@/components/app/page-header";
 import { Plate } from "@/components/app/plate";
 import { BudgetStatusBadge } from "@/components/app/status-badge";
-import { Segmented, SearchInput } from "@/components/app/toolbar";
+import { SearchInput, Segmented } from "@/components/app/toolbar";
 import {
   AlertDialog,
   AlertDialogAction,
