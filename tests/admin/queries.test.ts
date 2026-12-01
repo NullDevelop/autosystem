@@ -92,11 +92,11 @@ describe("getOverview", () => {
     expect(data.revenueTotalCents).toBe(0);
   });
 
-  it("teste grátis conta quem não é assinante ativo e está dentro dos 14 dias", async () => {
+  it("teste grátis conta quem não é assinante ativo e está dentro dos 30 dias", async () => {
     await getOverview();
 
     const trialWhere = prismaMock.user.count.mock.calls[2][0].where;
-    const cutoff = new Date("2026-10-08T12:00:00.000Z");
+    const cutoff = new Date("2026-09-22T12:00:00.000Z");
     expect(trialWhere.AND[0].OR).toEqual([
       { trialStartedAt: { gt: cutoff } },
       { trialStartedAt: null, createdAt: { gt: cutoff } },

@@ -126,12 +126,12 @@ describe("resolveAccess", () => {
   });
 
   describe("teste grátis", () => {
-    it("conta 14 dias a partir do cadastro", () => {
+    it("conta 30 dias a partir do cadastro", () => {
       const createdAt = daysFromNow(-5);
       const access = resolveAccess({ createdAt }, null);
       expect(access.kind).toBe("TRIAL");
       expect(access.plan).toBeNull();
-      expect(access.endsAt).toEqual(daysFromNow(9));
+      expect(access.endsAt).toEqual(daysFromNow(25));
     });
 
     it("conta a partir da confirmação do e-mail quando existe", () => {
@@ -140,22 +140,22 @@ describe("resolveAccess", () => {
         null,
       );
       expect(access.kind).toBe("TRIAL");
-      expect(access.endsAt).toEqual(daysFromNow(13));
+      expect(access.endsAt).toEqual(daysFromNow(29));
     });
 
-    it("expira depois de 14 dias", () => {
-      const access = resolveAccess({ createdAt: daysFromNow(-15) }, null);
+    it("expira depois de 30 dias", () => {
+      const access = resolveAccess({ createdAt: daysFromNow(-31) }, null);
       expect(access.kind).toBe("EXPIRED");
       expect(access.plan).toBeNull();
     });
 
     it("no exato fim do trial já está expirado", () => {
-      const access = resolveAccess({ createdAt: daysFromNow(-14) }, null);
+      const access = resolveAccess({ createdAt: daysFromNow(-30) }, null);
       expect(access.kind).toBe("EXPIRED");
     });
 
     it("um milissegundo antes do fim ainda é trial", () => {
-      const createdAt = new Date(daysFromNow(-14).getTime() + 1);
+      const createdAt = new Date(daysFromNow(-30).getTime() + 1);
       expect(resolveAccess({ createdAt }, null).kind).toBe("TRIAL");
     });
 

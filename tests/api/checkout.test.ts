@@ -164,12 +164,12 @@ describe("criação do checkout", () => {
   });
 
   it("guarda o plano como pendente, sem ativar", async () => {
-    await POST(request({ planSlug: "PROFESSIONAL", billingInterval: "yearly" }));
+    await POST(request({ planSlug: "PLUS", billingInterval: "yearly" }));
 
     const pending = {
       abacatepayCustomerId: "cust_new",
       abacatepayCheckoutId: "bill_1",
-      pendingPlan: "PROFESSIONAL",
+      pendingPlan: "PLUS",
       pendingInterval: "yearly",
     };
     expect(prismaMock.subscription.upsert).toHaveBeenCalledWith({
@@ -180,6 +180,15 @@ describe("criação do checkout", () => {
     const call = prismaMock.subscription.upsert.mock.calls[0][0];
     expect(call.update).not.toHaveProperty("status");
     expect(call.update).not.toHaveProperty("plan");
+  });
+
+  it("recusa o plano Professional, que saiu da oferta", async () => {
+    const response = await POST(
+      request({ planSlug: "PROFESSIONAL", billingInterval: "monthly" }),
+    );
+
+    expect(response.status).toBe(404);
+    expect(createSubscriptionCheckout).not.toHaveBeenCalled();
   });
 
   it("cliente sem nome é enviado sem nome", async () => {

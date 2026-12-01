@@ -157,9 +157,8 @@ describe("monthlyValue / computeMrr / countByPlan", () => {
     const mrr = computeMrr([
       { plan: "BASIC", pendingInterval: "monthly" },
       { plan: "PLUS", pendingInterval: "yearly" },
-      { plan: "PROFESSIONAL", pendingInterval: "monthly" },
     ]);
-    expect(mrr).toBe(Math.round((79.99 + 1199.9 / 12 + 179.99) * 100) / 100);
+    expect(mrr).toBe(Math.round((79.99 + 1199.9 / 12) * 100) / 100);
   });
 
   it("MRR sem assinaturas é zero", () => {

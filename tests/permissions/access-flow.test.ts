@@ -188,7 +188,7 @@ describe("checkSubscription", () => {
     });
     await expect(checkSubscription("u1")).resolves.toEqual({
       subscriptionStatus: "TRIAL",
-      message: "Você tem 10 dias de teste grátis!",
+      message: "Você tem 26 dias de teste grátis!",
       planId: "TRIAL",
     });
   });
@@ -201,13 +201,13 @@ describe("checkSubscription", () => {
     });
     await expect(checkSubscription("u1")).resolves.toMatchObject({
       subscriptionStatus: "TRIAL",
-      message: "Você tem 13 dias de teste grátis!",
+      message: "Você tem 29 dias de teste grátis!",
     });
   });
 
   it("trial vencido", async () => {
     prismaMock.user.findFirst.mockResolvedValue({
-      createdAt: days(-20),
+      createdAt: days(-35),
       subscription: null,
     });
     await expect(checkSubscription("u1")).resolves.toMatchObject({
@@ -243,7 +243,7 @@ describe("checkSubscriptionExpired", () => {
   });
 
   it("depois do trial bloqueia", async () => {
-    const result = await checkSubscriptionExpired(sessionOf(days(-15)));
+    const result = await checkSubscriptionExpired(sessionOf(days(-31)));
     expect(result.hasPermission).toBe(false);
     expect(result.expired).toBe(true);
   });

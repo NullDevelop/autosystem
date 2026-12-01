@@ -39,14 +39,14 @@ const cases = [
     fn: canCreateBudget,
     countFn: () => prismaMock.budget.count,
     limitKey: "maxBudgets",
-    trialLimit: 5,
+    trialLimit: 50,
   },
   {
     name: "canCreateService",
     fn: canCreateService,
     countFn: () => prismaMock.serviceOrder.count,
     limitKey: "maxServices",
-    trialLimit: 5,
+    trialLimit: 50,
   },
 ] as const;
 
@@ -133,7 +133,7 @@ describe.each(cases)("$name", ({ fn, countFn, limitKey, trialLimit }) => {
         hasPermission: true,
         planId: "TRIAL",
         expired: false,
-        plan: { maxBudgets: 5, maxServices: 5 },
+        plan: { maxBudgets: 50, maxServices: 50 },
       });
     });
 
@@ -146,7 +146,7 @@ describe.each(cases)("$name", ({ fn, countFn, limitKey, trialLimit }) => {
       expect(result.planId).toBe("TRIAL");
     });
 
-    it("conta os 14 dias a partir de trialStartedAt", async () => {
+    it("conta os 30 dias a partir de trialStartedAt", async () => {
       countFn().mockResolvedValue(0);
 
       const result = await fn(
@@ -160,7 +160,7 @@ describe.each(cases)("$name", ({ fn, countFn, limitKey, trialLimit }) => {
     it("trial vencido bloqueia tudo", async () => {
       countFn().mockResolvedValue(0);
 
-      const result = await fn(null, session({ createdAt: days(-15) }));
+      const result = await fn(null, session({ createdAt: days(-31) }));
 
       expect(result).toEqual({
         hasPermission: false,

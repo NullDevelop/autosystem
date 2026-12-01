@@ -580,7 +580,7 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
+            <div className="mt-12 grid gap-4 md:max-w-4xl md:grid-cols-2">
               {subscriptionPlans.map((plan, index) => {
                 const featured = index === 1;
                 return (

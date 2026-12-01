@@ -56,21 +56,6 @@ export const subscriptionPlans: Array<{
       "Suporte prioritário por e-mail",
     ],
   },
-  {
-    name: "Professional",
-    slug: "PROFESSIONAL" as PlanSlug,
-    quotas: {
-      serviceOrders: null,
-    },
-    price: {
-      monthly: 179.99,
-      yearly: 1799.9, // ~10 meses (desconto de 2 meses)
-    },
-    features: [
-      "Todos os recursos do plano Plus",
-      "API de integração",
-      "Gerente de conta dedicado",
-      "Suporte por telefone",
-    ],
-  },
+  // O plano Professional (API, gerente dedicado, suporte por telefone) foi
+  // retirado da oferta por enquanto. O enum PROFESSIONAL continua no banco.
 ];

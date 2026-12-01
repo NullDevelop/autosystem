@@ -66,7 +66,7 @@ export function PlanCards() {
         ))}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:max-w-4xl md:grid-cols-2">
         {subscriptionPlans.map((plan, index) => {
           const featured = index === 1;
           const price =

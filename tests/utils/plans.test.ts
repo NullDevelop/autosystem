@@ -9,8 +9,8 @@ import {
 } from "@/utils/permissions/trial-limits";
 
 describe("trial", () => {
-  it("o teste grátis dura 14 dias", () => {
-    expect(TRIAL_DAYS).toBe(14);
+  it("o teste grátis dura 30 dias", () => {
+    expect(TRIAL_DAYS).toBe(30);
   });
 
   it("limites do trial são positivos", () => {
@@ -20,12 +20,8 @@ describe("trial", () => {
 });
 
 describe("subscriptionPlans", () => {
-  it("tem Basic, Plus e Professional, nessa ordem", () => {
-    expect(subscriptionPlans.map((p) => p.slug)).toEqual([
-      "BASIC",
-      "PLUS",
-      "PROFESSIONAL",
-    ]);
+  it("oferece só Basic e Plus, nessa ordem", () => {
+    expect(subscriptionPlans.map((p) => p.slug)).toEqual(["BASIC", "PLUS"]);
   });
 
   it.each(subscriptionPlans)("$name: anual custa 10 mensalidades", (plan) => {
@@ -42,7 +38,7 @@ describe("subscriptionPlans", () => {
     const monthly = Object.fromEntries(
       subscriptionPlans.map((p) => [p.slug, p.price.monthly]),
     );
-    expect(monthly).toEqual({ BASIC: 79.99, PLUS: 119.99, PROFESSIONAL: 179.99 });
+    expect(monthly).toEqual({ BASIC: 79.99, PLUS: 119.99 });
   });
 
   it("cada plano lista benefícios", () => {
