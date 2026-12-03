@@ -401,7 +401,7 @@ export default function LandingPage() {
                 Veja o {company.brand} funcionando
               </h2>
               <p className="mt-4 text-muted-foreground">
-                Do cadastro do cliente ao orçamento assinado, em poucos minutos.
+                Do orçamento ao dinheiro no caixa, em quatro passos.
               </p>
             </div>
 
@@ -411,11 +411,11 @@ export default function LandingPage() {
                 controls
                 playsInline
                 preload="none"
-                poster="/videos/autosystem-demo-mobile-poster.jpg"
+                poster="/videos/ofkar-demo-mobile-poster.jpg"
                 className="aspect-[9/16] w-full"
               >
                 <source
-                  src="/videos/autosystem-demo-mobile.mp4"
+                  src="/videos/ofkar-demo-mobile.mp4"
                   type="video/mp4"
                 />
               </video>
@@ -427,10 +427,10 @@ export default function LandingPage() {
                 controls
                 playsInline
                 preload="none"
-                poster="/videos/autosystem-demo-poster.jpg"
+                poster="/videos/ofkar-demo-poster.jpg"
                 className="aspect-video w-full"
               >
-                <source src="/videos/autosystem-demo.mp4" type="video/mp4" />
+                <source src="/videos/ofkar-demo.mp4" type="video/mp4" />
               </video>
             </div>
           </div>

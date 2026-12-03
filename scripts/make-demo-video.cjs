@@ -1,5 +1,5 @@
 /**
- * Gera o vídeo de demonstração do AutoSystem (1080p, 30 fps).
+ * Gera o vídeo de demonstração do Ofkar (1080p, 30 fps).
  *
  * Como funciona
  *  1. Sobe (ou reaproveita) o servidor. Se não estiver rodando, faz `next build` + `next start`.
@@ -50,8 +50,8 @@ const BASE = (process.env.DEMO_BASE_URL || "http://localhost:3000").replace(/\/$
 const OUT_DIR = process.env.DEMO_OUT_DIR ? path.resolve(process.env.DEMO_OUT_DIR) : path.join(ROOT, "videos");
 const RAW = path.join(OUT_DIR, "demo-raw.mkv");
 const SHOTS_DIR = path.join(OUT_DIR, "shots");
-const FINAL = path.join(OUT_DIR, "autosystem-demo.mp4");
-const POSTER = path.join(OUT_DIR, "autosystem-demo-poster.jpg");
+const FINAL = path.join(OUT_DIR, "ofkar-demo.mp4");
+const POSTER = path.join(OUT_DIR, "ofkar-demo-poster.jpg");
 
 const W = 1920;
 const H = 1080;
@@ -316,9 +316,9 @@ const overlayInit = (cfg) => {
     window.addEventListener("mouseup", (e) => pointer("up", e.clientX, e.clientY), true);
 
     const wordmark = (el) => {
-      const letters = "AUTOSYSTEM".split("");
+      const letters = "OFKAR".split("");
       return letters.map((ch, i) =>
-        '<i class="' + (i >= 4 ? "g" : "") + '" style="animation-delay:' + (200 + i * 55) + 'ms">' + ch + "</i>"
+        '<i class="' + (i >= 2 ? "g" : "") + '" style="animation-delay:' + (200 + i * 55) + 'ms">' + ch + "</i>"
       ).join("");
     };
 
@@ -908,7 +908,7 @@ async function run() {
     // ── 1. Landing ──
     await scene("landing", async () => {
       await progress(page, 1);
-      await cap(page, 1, "Conheça o AutoSystem", "Do orçamento à entrega, sem papel solto na bancada.");
+      await cap(page, 1, "Conheça o Ofkar", "Do orçamento à entrega, sem papel solto na bancada.");
       await sleep(1400);
       await shot("landing-legenda");
       const sheet = page.locator('[role="img"]').first();
@@ -1135,7 +1135,7 @@ async function run() {
       });
       await progress(page, TOTAL_CHAPTERS);
       await sleep(500);
-      await page.evaluate(([c, u]) => window.__demo.outro(c, u), ["Teste grátis por 14 dias", CTA_URL]);
+      await page.evaluate(([c, u]) => window.__demo.outro(c, u), ["Teste grátis por 30 dias", CTA_URL]);
       await sleep(5200);
       await shot("outro");
       await page.evaluate(() => window.__demo.cover(true, { color: "#0b0d10", ms: 900 }));

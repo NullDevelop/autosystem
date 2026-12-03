@@ -1,5 +1,5 @@
 /**
- * Gera o vídeo de demonstração VERTICAL do AutoSystem (1080x1920, 60 fps) para Reels, Stories,
+ * Gera o vídeo de demonstração VERTICAL do Ofkar (1080x1920, 60 fps) para Reels, Stories,
  * Shorts e WhatsApp.
  *
  * Como funciona
@@ -39,8 +39,8 @@ const DPR = 1.5; // 405x720 CSS x 1,5 = 608x1080 px: o máximo que cabe numa tel
 const FPS = 60;
 const TOTAL = 9;
 
-const FINAL = path.join(OUT_DIR, "autosystem-demo-mobile.mp4");
-const POSTER = path.join(OUT_DIR, "autosystem-demo-mobile-poster.jpg");
+const FINAL = path.join(OUT_DIR, "ofkar-demo-mobile.mp4");
+const POSTER = path.join(OUT_DIR, "ofkar-demo-mobile-poster.jpg");
 const RAW = path.join(OUT_DIR, "mobile-raw.mkv");
 const SHOTS_DIR = path.join(OUT_DIR, "mobile-shots");
 
@@ -174,8 +174,8 @@ const overlayInit = () => {
     }, true);
 
     const wordmark = () =>
-      "AUTOSYSTEM".split("").map((ch, i) =>
-        '<i class="' + (i >= 4 ? "g" : "") + '" style="animation-delay:' + (200 + i * 55) + 'ms">' + ch + "</i>"
+      "OFKAR".split("").map((ch, i) =>
+        '<i class="' + (i >= 2 ? "g" : "") + '" style="animation-delay:' + (200 + i * 55) + 'ms">' + ch + "</i>"
       ).join("");
 
     // Evita a barrinha de URL do Chrome sobre links: tira o href enquanto o ponteiro está em cima e o
@@ -554,7 +554,7 @@ async function run() {
     // ── 1. Landing ──
     await scene("landing", async () => {
       await progress(page, 1);
-      await cap(page, 1, "Conheça o AutoSystem", "Do orçamento à entrega, sem papel solto na bancada.", 4200);
+      await cap(page, 1, "Conheça o Ofkar", "Do orçamento à entrega, sem papel solto na bancada.", 4200);
       await sleep(1400);
       await swipe(page, 330, 900);
       await sleep(1100);
@@ -734,7 +734,7 @@ async function run() {
       });
       await progress(page, TOTAL);
       await sleep(400);
-      await page.evaluate(([c, u]) => window.__demo.outro(c, u), ["Teste grátis por 14 dias", CTA_URL]);
+      await page.evaluate(([c, u]) => window.__demo.outro(c, u), ["Teste grátis por 30 dias", CTA_URL]);
       await sleep(4400);
       await page.evaluate(() => window.__demo.cover(true, { color: "#0b0d10", ms: 900 }));
       await sleep(1100);

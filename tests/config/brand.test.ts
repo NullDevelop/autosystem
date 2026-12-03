@@ -6,8 +6,8 @@ import { company } from "@/config/company";
 
 const SRC = fileURLToPath(new URL("../../src", import.meta.url));
 
-// O endereço antigo e os vídeos só mudam na etapa 2.
-const ALLOWED = /autosystem\.nulldev\.com\.br|autosystem-demo/g;
+// O endereço antigo só muda na etapa 2.
+const ALLOWED = /autosystem\.nulldev\.com\.br/g;
 const OLD_NAME = /auto\s?system|Auto<span/i;
 
 describe("marca", () => {
