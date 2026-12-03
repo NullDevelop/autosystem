@@ -3,7 +3,7 @@ import { company, companyAddressLine } from "@/config/company";
 import { LegalPage } from "../_components/legal-page";
 
 export const metadata: Metadata = {
-  title: "Termos de Uso | AutoSystem",
+  title: `Termos de Uso | ${company.brand}`,
 };
 
 export default function TermsPage() {

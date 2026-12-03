@@ -1,6 +1,7 @@
 import { Resend } from "resend";
+import { company } from "@/config/company";
 
-const FROM = process.env.EMAIL_FROM || "AutoSystem <onboarding@resend.dev>";
+const FROM = process.env.EMAIL_FROM || `${company.brand} <onboarding@resend.dev>`;
 
 export const isEmailConfigured = Boolean(process.env.RESEND_API_KEY);
 

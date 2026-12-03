@@ -4,6 +4,7 @@ import { Car, ClipboardCheck, FileText, User } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { company } from "@/config/company";
 import { prisma } from "@/lib/prisma";
 import { SignatureForm } from "./_components/signature-form";
 
@@ -68,7 +69,7 @@ export default async function ServiceOrderSignPage({
             Assinatura da ordem de serviço
           </h1>
           <p className="text-sm text-muted-foreground">
-            {serviceOrder.organization?.name || "AutoSystem"} • O.S. #
+            {serviceOrder.organization?.name || company.brand} • O.S. #
             {serviceOrder.id.substring(0, 8)}
           </p>
         </div>

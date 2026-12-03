@@ -24,6 +24,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { company } from "@/config/company";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { extractCnpj, formatCnpj } from "@/utils/formatCNPJ";
@@ -260,7 +261,7 @@ export function CreateOrganizationForm({
           <div className="flex-1 p-8 flex flex-col h-full">
             <DialogHeader className="mb-8 text-left">
               <DialogTitle className="text-2xl font-bold tracking-tight">
-                {step === 1 && "Bem-vindo ao AutoSystem"}
+                {step === 1 && `Bem-vindo ao ${company.brand}`}
                 {step === 2 && "Localização"}
                 {step === 3 && "Sua Marca"}
                 {step === 4 && "Escolha seu Plano"}

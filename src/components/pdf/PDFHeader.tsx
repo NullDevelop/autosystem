@@ -1,6 +1,7 @@
 import { Image, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { company } from "@/config/company";
 
 const styles = StyleSheet.create({
   // Portrait Styles
@@ -185,7 +186,7 @@ export function PDFHeader({
           )}
           <View style={styles.orgTextContainerLandscape}>
             <Text style={styles.orgNameLandscape}>
-              {organization?.name || "AUTO SYSTEM"}
+              {organization?.name || company.brand.toUpperCase()}
             </Text>
             <Text style={styles.orgDetailsLandscape}>
               {organization?.address}
@@ -218,7 +219,7 @@ export function PDFHeader({
           )}
           <View>
             <Text style={styles.brandName}>
-              {organization?.name || "AUTO SYSTEM"}
+              {organization?.name || company.brand.toUpperCase()}
             </Text>
             <Text style={styles.brandSubtitle}>{subtitle}</Text>
             {organization ? (

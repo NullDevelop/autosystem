@@ -3,7 +3,7 @@ import { company } from "@/config/company";
 import { LegalPage } from "../_components/legal-page";
 
 export const metadata: Metadata = {
-  title: "Exclusão de Dados | AutoSystem",
+  title: `Exclusão de Dados | ${company.brand}`,
 };
 
 const subject = encodeURIComponent("Solicitação de exclusão de dados");

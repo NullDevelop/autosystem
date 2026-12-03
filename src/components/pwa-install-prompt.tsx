@@ -3,6 +3,7 @@
 import { PlusSquare, Share, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { company } from "@/config/company";
 
 export function PWAInstallPrompt() {
   const [isIOS, setIsIOS] = useState(false);
@@ -87,7 +88,7 @@ export function PWAInstallPrompt() {
 
       <div className="flex flex-col gap-3">
         <div>
-          <h3 className="font-semibold text-foreground text-base">Instale o App AutoSystem</h3>
+          <h3 className="font-semibold text-foreground text-base">Instale o App {company.brand}</h3>
           <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
             Adicione o sistema à sua tela inicial para acesso rápido e em tela cheia.
           </p>

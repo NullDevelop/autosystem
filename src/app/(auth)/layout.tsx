@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ThemeToggle } from "@/components/app/theme-toggle";
+import { Wordmark } from "@/components/app/wordmark";
 import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
 import { Logo } from "@/components/ui/logo";
 import {
@@ -39,7 +40,7 @@ export default async function AuthLayout({
             <div className="flex items-center gap-2 lg:hidden">
               <Logo className="size-7" />
               <span className="font-display text-base font-semibold tracking-tight">
-                Auto<span className="text-primary">System</span>
+                <Wordmark />
               </span>
             </div>
           </div>

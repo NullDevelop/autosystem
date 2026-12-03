@@ -1,5 +1,5 @@
 export const company = {
-  brand: "AutoSystem",
+  brand: "Ofkar",
   legalName: "66.983.110 PEDRO HENRIQUE ANDRADE",
   responsible: "Pedro Henrique Andrade",
   cnpj: "66.983.110/0001-29",
@@ -15,7 +15,7 @@ export const company = {
     zip: "83433-540",
   },
   email: "contato@nulldev.com.br",
-  legalUpdatedAt: "26 de outubro de 2026",
+  legalUpdatedAt: "3 de dezembro de 2026",
 } as const;
 
 export const companyAddressLine = `${company.address.street}, ${company.address.district}, ${company.address.city}/${company.address.state}, CEP ${company.address.zip}`;

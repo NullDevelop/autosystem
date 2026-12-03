@@ -41,14 +41,14 @@ describe("sendEmail", () => {
     sendMock.mockResolvedValue({ data: { id: "1" }, error: null });
     const { sendEmail, isEmailConfigured } = await loadEmailModule({
       RESEND_API_KEY: "re_test",
-      EMAIL_FROM: "AutoSystem <autosystem@nulldev.com.br>",
+      EMAIL_FROM: "Ofkar <autosystem@nulldev.com.br>",
     });
 
     await sendEmail(message);
 
     expect(isEmailConfigured).toBe(true);
     expect(sendMock).toHaveBeenCalledWith({
-      from: "AutoSystem <autosystem@nulldev.com.br>",
+      from: "Ofkar <autosystem@nulldev.com.br>",
       ...message,
     });
   });
@@ -63,7 +63,7 @@ describe("sendEmail", () => {
     await sendEmail(message);
 
     expect(sendMock).toHaveBeenCalledWith(
-      expect.objectContaining({ from: "AutoSystem <onboarding@resend.dev>" }),
+      expect.objectContaining({ from: "Ofkar <onboarding@resend.dev>" }),
     );
   });
 

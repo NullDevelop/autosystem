@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Plate } from "@/components/app/plate";
 import { ThemeToggle } from "@/components/app/theme-toggle";
+import { Wordmark } from "@/components/app/wordmark";
 import { Logo } from "@/components/ui/logo";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
@@ -83,7 +84,7 @@ export function AuthScreen() {
         >
           <Logo className="size-9" />
           <span className="font-display text-xl font-semibold tracking-tight">
-            Auto<span className="text-[oklch(0.78_0.17_152)]">System</span>
+            <Wordmark accentClassName="text-[oklch(0.78_0.17_152)]" />
           </span>
         </Link>
 
@@ -128,7 +129,7 @@ export function AuthScreen() {
           <Link href="/" className="mb-8 flex items-center gap-2.5 lg:hidden">
             <Logo className="size-9" />
             <span className="font-display text-xl font-semibold tracking-tight">
-              Auto<span className="text-primary">System</span>
+              <Wordmark />
             </span>
           </Link>
 

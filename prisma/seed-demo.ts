@@ -241,7 +241,7 @@ async function main() {
     { description: "Compra de peças - Distribuidora Central", amount: 1200, costAmount: 1200, type: "EXPENSE" as const, status: "PAID" as const, category: "PRODUCT" as const, dueDate: daysAgo(25), paymentDate: daysAgo(25), paymentMethod: "Boleto" },
     { description: "Entrada - Orçamento aprovado (Civic)", amount: 495.7, costAmount: 245.7, type: "INCOME" as const, status: "PENDING" as const, category: "SERVICE" as const, dueDate: daysAgo(3) },
     { description: "Serviços diversos - semana 38", amount: 1150, costAmount: 300, type: "INCOME" as const, status: "PAID" as const, category: "SERVICE" as const, dueDate: daysAgo(18), paymentDate: daysAgo(18), paymentMethod: "Dinheiro" },
-    { description: "Assinatura AutoSystem - Plus", amount: 119.99, costAmount: 0, type: "EXPENSE" as const, status: "PAID" as const, category: "OTHER" as const, dueDate: daysAgo(7), paymentDate: daysAgo(7), paymentMethod: "Cartão" },
+    { description: "Assinatura Ofkar - Plus", amount: 119.99, costAmount: 0, type: "EXPENSE" as const, status: "PAID" as const, category: "OTHER" as const, dueDate: daysAgo(7), paymentDate: daysAgo(7), paymentMethod: "Cartão" },
     { description: "Revisão completa - Saveiro (frota)", amount: 751.5, costAmount: 351.6, type: "INCOME" as const, status: "PENDING" as const, category: "SERVICE" as const, dueDate: daysAhead(2) },
   ];
 

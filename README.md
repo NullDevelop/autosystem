@@ -1,4 +1,4 @@
-# AutoSystem
+# Ofkar
 
 > SaaS de gestão para oficinas mecânicas: orçamentos, ordens de serviço, estoque, financeiro e CRM.
 
@@ -10,7 +10,7 @@
 
 ## Sobre o projeto
 
-O AutoSystem substitui planilhas e cadernos em oficinas mecânicas. O orçamento vira ordem de serviço, o cliente aprova por um link público (sem login) com assinatura digital, e o estoque e o financeiro acompanham cada serviço.
+O Ofkar substitui planilhas e cadernos em oficinas mecânicas. O orçamento vira ordem de serviço, o cliente aprova por um link público (sem login) com assinatura digital, e o estoque e o financeiro acompanham cada serviço.
 
 ## Funcionalidades
 

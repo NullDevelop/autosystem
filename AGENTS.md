@@ -1,7 +1,7 @@
-# AGENTS.md — Diretrizes de Refatoração de UI/UX & Design System (AutoSystem)
+# AGENTS.md — Diretrizes de Refatoração de UI/UX & Design System (Ofkar)
 
 > **Documento Oficial de Engenharia e Design System**  
-> Este documento é a fonte única da verdade (Single Source of Truth) para todos os agentes de IA e desenvolvedores que trabalham na evolução visual, responsividade e experiência de usuário (UI/UX) do AutoSystem. Todas as alterações devem seguir estritamente as regras aqui definidas, sem desvios, suposições ou introdução de estilos arbitrários.
+> Este documento é a fonte única da verdade (Single Source of Truth) para todos os agentes de IA e desenvolvedores que trabalham na evolução visual, responsividade e experiência de usuário (UI/UX) do Ofkar. Todas as alterações devem seguir estritamente as regras aqui definidas, sem desvios, suposições ou introdução de estilos arbitrários.
 
 ---
 
@@ -190,3 +190,21 @@ Todos os componentes devem espelhar a implementação limpa da biblioteca Shadcn
 4. **Se o `migrate dev` pedir reset, pare.** Não confirme. Gere o SQL com `npx prisma migrate diff --from-schema <antigo> --to-schema prisma/schema.prisma --script`, revise e aplique com `migrate deploy`.
 5. Commite o `migration.sql` junto com a mudança do schema. Não edite migrations já aplicadas; crie uma nova.
 6. A migration `20260101000000_baseline` representa o schema existente antes de adotar o Migrate e foi marcada como aplicada com `migrate resolve`. Não a reaplique.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

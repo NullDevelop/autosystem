@@ -3,7 +3,7 @@ import { company, companyAddressLine } from "@/config/company";
 import { LegalPage } from "../_components/legal-page";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidade | AutoSystem",
+  title: `Política de Privacidade | ${company.brand}`,
 };
 
 export default function PrivacyPage() {

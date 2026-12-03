@@ -4,6 +4,7 @@ import { Car, ClipboardCheck, User, Wrench } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { company } from "@/config/company";
 import { prisma } from "@/lib/prisma";
 import { SignatureForm } from "./_components/signature-form";
 
@@ -64,7 +65,7 @@ export default async function BudgetSignPage({
             Aprovação de Orçamento
           </h1>
           <p className="text-sm text-muted-foreground">
-            {budget.organization?.name || "AutoSystem"} • ID:{" "}
+            {budget.organization?.name || company.brand} • ID:{" "}
             {budget.id.substring(0, 8)}
           </p>
         </div>

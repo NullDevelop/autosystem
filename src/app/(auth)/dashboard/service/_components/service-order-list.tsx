@@ -13,6 +13,7 @@ import { StatCard } from "@/components/app/stat-card";
 import { ServiceStatusBadge } from "@/components/app/status-badge";
 import { Segmented, SearchInput } from "@/components/app/toolbar";
 import { Button } from "@/components/ui/button";
+import { company } from "@/config/company";
 import type {
   ServiceOrder,
   ServiceOrderStatus,
@@ -84,7 +85,7 @@ export function ServiceOrderList({ serviceOrders }: ServiceOrderListProps) {
       )
       .join("\n");
 
-    const message = `*ORDEM DE SERVIÇO - ${budget.organization?.name || "AutoSystem"}*\nO.S. #${os.id.substring(0, 8)}\n\n*CLIENTE:* ${os.customer.name}\n*VEÍCULO:* ${os.vehicle.marca || ""} ${os.vehicle.model} (${os.vehicle.licensePlate || "N/A"})\n\n*SERVIÇOS EM EXECUÇÃO:*\n${itemsStr}\n\n*VALOR TOTAL:* ${brl(os.totalAmount)}\n\n*Assinar e acompanhar online:*\n${window.location.origin}/service/sign/${os.id}`;
+    const message = `*ORDEM DE SERVIÇO - ${budget.organization?.name || company.brand}*\nO.S. #${os.id.substring(0, 8)}\n\n*CLIENTE:* ${os.customer.name}\n*VEÍCULO:* ${os.vehicle.marca || ""} ${os.vehicle.model} (${os.vehicle.licensePlate || "N/A"})\n\n*SERVIÇOS EM EXECUÇÃO:*\n${itemsStr}\n\n*VALOR TOTAL:* ${brl(os.totalAmount)}\n\n*Assinar e acompanhar online:*\n${window.location.origin}/service/sign/${os.id}`;
 
     const url = `https://api.whatsapp.com/send?phone=${os.customer.phone?.replace(/\D/g, "")}&text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { company } from "@/config/company";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AutoSystem - Gestão Automotiva",
-    short_name: "AutoSystem",
+    name: `${company.brand} - Gestão Automotiva`,
+    short_name: company.brand,
     description: "Sistema inteligente de gestão para oficinas mecânicas",
     start_url: "/dashboard",
     display: "standalone",

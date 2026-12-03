@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import { Plate } from "@/components/app/plate";
 import { ThemeToggle } from "@/components/app/theme-toggle";
+import { Wordmark } from "@/components/app/wordmark";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { company, companyAddressLine } from "@/config/company";
@@ -305,7 +306,7 @@ export default function LandingPage() {
           <Link href="/" className="flex items-center gap-2.5">
             <Logo className="size-8" />
             <span className="font-industrial text-2xl font-bold tracking-wide uppercase">
-              Auto<span className="text-primary">System</span>
+              <Wordmark />
             </span>
           </Link>
 
@@ -397,7 +398,7 @@ export default function LandingPage() {
             <div className="max-w-2xl">
               <Tape>Demonstração</Tape>
               <h2 className="font-industrial mt-4 text-4xl leading-none font-bold tracking-wide text-balance uppercase sm:text-5xl">
-                Veja o AutoSystem funcionando
+                Veja o {company.brand} funcionando
               </h2>
               <p className="mt-4 text-muted-foreground">
                 Do cadastro do cliente ao orçamento assinado, em poucos minutos.

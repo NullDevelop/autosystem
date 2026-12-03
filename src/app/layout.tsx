@@ -37,14 +37,15 @@ const jetbrains = JetBrains_Mono({
 });
 
 import type { Viewport } from "next";
+import { company } from "@/config/company";
 
 export const metadata: Metadata = {
-  title: "AutoSystem - Gestão para Oficinas",
+  title: `${company.brand} - Gestão para Oficinas`,
   description: "Sistema de gestão para oficinas automotivas",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "AutoSystem",
+    title: company.brand,
   },
   formatDetection: {
     telephone: false,

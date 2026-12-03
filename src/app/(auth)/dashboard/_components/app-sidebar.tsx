@@ -11,6 +11,7 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
+import { Wordmark } from "@/components/app/wordmark";
 import { Logo } from "@/components/ui/logo";
 import {
   Sidebar,
@@ -181,7 +182,7 @@ export async function AppSidebar({
         <div className="flex items-center gap-3">
           <Logo className="size-8" />
           <span className="font-display text-lg font-semibold tracking-tight text-foreground">
-            Auto<span className="text-primary">System</span>
+            <Wordmark />
           </span>
         </div>
       </SidebarHeader>

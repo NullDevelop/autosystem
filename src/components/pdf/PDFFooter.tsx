@@ -60,7 +60,7 @@ export function PDFFooter({ documentId }: PDFFooterProps) {
         )}
         <View style={styles.footerAuthContainer}>
           <Text style={[styles.footerText, styles.authHighlight]}>
-            AUTENTICIDADE DIGITAL AUTOSYSTEM
+            AUTENTICIDADE DIGITAL {company.brand.toUpperCase()}
           </Text>
           <Text style={styles.footerText}>
             Este documento foi gerado eletronicamente e é autêntico.

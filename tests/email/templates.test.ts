@@ -10,7 +10,7 @@ const URL = "https://autosystem.nulldev.com.br/api/auth/verify?token=abc";
 describe("verifyEmailTemplate", () => {
   it("cumprimenta pelo primeiro nome e inclui o link", () => {
     const { subject, html } = verifyEmailTemplate({ name: "Maria Silva" }, URL);
-    expect(subject).toBe("Confirme seu e-mail no AutoSystem");
+    expect(subject).toBe("Confirme seu e-mail no Ofkar");
     expect(html).toContain("Bem-vindo, Maria!");
     expect(html).not.toContain("Silva");
     expect(html).toContain(`href="${URL}"`);
@@ -19,7 +19,7 @@ describe("verifyEmailTemplate", () => {
 
   it("funciona sem nome", () => {
     const { html } = verifyEmailTemplate({ name: null }, URL);
-    expect(html).toContain("Bem-vindo ao AutoSystem!");
+    expect(html).toContain("Bem-vindo ao Ofkar!");
   });
 
   it("escapa HTML no nome", () => {
@@ -40,7 +40,7 @@ describe("verifyEmailTemplate", () => {
 describe("resetPasswordTemplate", () => {
   it("traz assunto, aviso de segurança e o link", () => {
     const { subject, html } = resetPasswordTemplate({ name: "João" }, URL);
-    expect(subject).toBe("Redefinir sua senha no AutoSystem");
+    expect(subject).toBe("Redefinir sua senha no Ofkar");
     expect(html).toContain("Olá, João");
     expect(html).toContain("Criar nova senha");
     expect(html).toContain("sua senha continua a mesma");
