@@ -10,14 +10,14 @@ export { subscriptionPlans } from "./subscription-plans";
 export const PLANS = {
   BASIC: {
     name: "Basic",
-    maxServices: 20,
+    maxServices: 200,
   },
   PLUS: {
     name: "Plus",
     maxServices: null,
   },
   PROFESSIONAL: {
-    name: "Professional",
+    name: "Rede",
     maxServices: null,
   },
 };

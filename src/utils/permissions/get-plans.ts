@@ -11,8 +11,8 @@ export type PlansProps = {
 
 export const PLANS_LIMITS: PlansProps = {
   BASIC: {
-    maxServices: 20, // Conforme definido em utils/plans/index.ts
-    maxBudgets: 20, // Limite de orçamentos para plano Basic
+    maxServices: 200, // Conforme definido em utils/plans/index.ts
+    maxBudgets: 200, // Limite de orçamentos para plano Basic
   },
   PLUS: {
     maxServices: null, // Ilimitado

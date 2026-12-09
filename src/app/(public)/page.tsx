@@ -20,9 +20,15 @@ import { Logo } from "@/components/ui/logo";
 import { company, companyAddressLine } from "@/config/company";
 import { cn } from "@/lib/utils";
 import { TRIAL_DAYS } from "@/utils/permissions/trial-limits";
-import { subscriptionPlans } from "@/utils/plans/subscription-plans";
+import {
+  networkPlan,
+  subscriptionPlans,
+} from "@/utils/plans/subscription-plans";
 
-const brl = (value: number) =>
+// Sem prazo, a CDN guarda esta página por um ano e esconde publicações novas.
+export const revalidate = 300;
+
+const brl= (value: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
     value,
   );
@@ -581,7 +587,7 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="mt-12 grid gap-4 md:max-w-4xl md:grid-cols-2">
+            <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {subscriptionPlans.map((plan, index) => {
                 const featured = index === 1;
                 return (
@@ -648,6 +654,48 @@ export default function LandingPage() {
                   </article>
                 );
               })}
+
+              <article className="relative flex flex-col overflow-hidden rounded-lg border-2 bg-card">
+                <div aria-hidden className="h-2 bg-border" />
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-industrial text-3xl font-bold tracking-wide uppercase">
+                    {networkPlan.name}
+                  </h3>
+                  <p className="mt-4">
+                    <span className="num font-industrial text-5xl leading-none font-bold">
+                      {networkPlan.priceLabel}
+                    </span>
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Contratação por contato direto
+                  </p>
+                  <ul className="mt-6 flex-1 space-y-2.5 text-sm">
+                    {networkPlan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5">
+                        <Check
+                          className="mt-0.5 size-4 shrink-0 text-primary"
+                          aria-hidden
+                        />
+                        <span className="text-muted-foreground">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="mt-6 w-full"
+                  >
+                    <a
+                      href={networkPlan.contactHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Falar no WhatsApp
+                    </a>
+                  </Button>
+                </div>
+              </article>
             </div>
           </div>
         </section>

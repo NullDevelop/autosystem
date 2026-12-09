@@ -15,6 +15,7 @@ export const company = {
     zip: "83433-540",
   },
   email: "contato@nulldev.com.br",
+  whatsapp: { display: "(41) 8526-7950", e164: "554185267950" },
   legalUpdatedAt: "3 de dezembro de 2026",
 } as const;
 

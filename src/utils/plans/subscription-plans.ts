@@ -1,3 +1,4 @@
+import { company } from "@/config/company";
 import type { PlanSlug } from "./types";
 
 export const subscriptionPlans: Array<{
@@ -21,18 +22,18 @@ export const subscriptionPlans: Array<{
     name: "Basic",
     slug: "BASIC" as PlanSlug,
     quotas: {
-      serviceOrders: 20,
-      budgets: 20,
+      serviceOrders: 200,
+      budgets: 200,
     },
     price: {
       monthly: 79.99,
       yearly: 799.9, // ~10 meses (desconto de 2 meses)
     },
     features: [
-      "Até 20 ordens de serviço por mês",
-      "Até 20 orçamentos por mês",
+      "Até 200 ordens de serviço por mês",
+      "Até 200 orçamentos por mês",
       "Gerenciamento de clientes e veículos",
-      "Suporte por e-mail",
+      "Suporte por e-mail e WhatsApp",
     ],
   },
   {
@@ -56,6 +57,21 @@ export const subscriptionPlans: Array<{
       "Suporte prioritário por e-mail",
     ],
   },
-  // O plano Professional (API, gerente dedicado, suporte por telefone) foi
-  // retirado da oferta por enquanto. O enum PROFESSIONAL continua no banco.
 ];
+
+/**
+ * Plano Rede (antigo Professional): não tem checkout nem preço público, a
+ * contratação é por contato direto. O slug continua PROFESSIONAL porque é o
+ * valor do enum Plan no banco.
+ */
+export const networkPlan = {
+  name: "Rede",
+  slug: "PROFESSIONAL" as PlanSlug,
+  priceLabel: "Sob consulta",
+  features: [
+    "Tudo do plano Plus",
+    "Para redes com mais de uma unidade",
+    "Condições e implantação combinadas direto com a gente",
+  ],
+  contactHref: `https://wa.me/${company.whatsapp.e164}?text=${encodeURIComponent("Olá! Quero saber mais sobre o plano Rede do Ofkar.")}`,
+};

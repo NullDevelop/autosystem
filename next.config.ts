@@ -20,7 +20,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Igual ao `revalidate` da página inicial, para a CDN não servir cópia vencida.
+  expireTime: 300,
   experimental: {
+    // A Hostinger bloqueia a conexão local usada pelos processos filhos do Turbopack (PostCSS).
+    turbopackPluginRuntimeStrategy: "workerThreads",
     serverActions: {
       bodySizeLimit: "10mb",
     },

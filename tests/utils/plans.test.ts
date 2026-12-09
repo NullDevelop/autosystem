@@ -56,7 +56,7 @@ describe("limites por plano", () => {
   });
 
   it("Basic é limitado e os demais são ilimitados", () => {
-    expect(PLANS_LIMITS.BASIC).toEqual({ maxServices: 20, maxBudgets: 20 });
+    expect(PLANS_LIMITS.BASIC).toEqual({ maxServices: 200, maxBudgets: 200 });
     expect(PLANS_LIMITS.PLUS).toEqual({ maxServices: null, maxBudgets: null });
     expect(PLANS_LIMITS.PROFESSIONAL).toEqual({
       maxServices: null,

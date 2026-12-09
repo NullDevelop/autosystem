@@ -62,8 +62,8 @@ afterEach(() => {
 
 describe.each(cases)("$name", ({ fn, countFn, limitKey, trialLimit }) => {
   describe("assinatura ativa", () => {
-    it("Basic abaixo do limite de 20 pode criar", async () => {
-      countFn().mockResolvedValue(19);
+    it("Basic abaixo do limite de 200 pode criar", async () => {
+      countFn().mockResolvedValue(199);
 
       const result = await fn(subscription(), session());
 
@@ -72,11 +72,11 @@ describe.each(cases)("$name", ({ fn, countFn, limitKey, trialLimit }) => {
         planId: "BASIC",
         expired: false,
       });
-      expect(result.plan).toMatchObject({ [limitKey]: 20 });
+      expect(result.plan).toMatchObject({ [limitKey]: 200 });
     });
 
-    it("Basic no limite de 20 não pode criar mais", async () => {
-      countFn().mockResolvedValue(20);
+    it("Basic no limite de 200 não pode criar mais", async () => {
+      countFn().mockResolvedValue(200);
 
       const result = await fn(subscription(), session());
 

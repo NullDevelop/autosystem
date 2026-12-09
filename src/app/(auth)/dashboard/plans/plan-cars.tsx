@@ -5,7 +5,10 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { subscriptionPlans } from "@/utils/plans/subscription-plans";
+import {
+  networkPlan,
+  subscriptionPlans,
+} from "@/utils/plans/subscription-plans";
 import type { PlanSlug } from "@/utils/plans/types";
 import { createCheckout } from "./_actions/create-checkout";
 
@@ -66,7 +69,7 @@ export function PlanCards() {
         ))}
       </div>
 
-      <div className="grid gap-4 md:max-w-4xl md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:max-w-6xl xl:grid-cols-3">
         {subscriptionPlans.map((plan, index) => {
           const featured = index === 1;
           const price =
@@ -131,6 +134,38 @@ export function PlanCards() {
             </article>
           );
         })}
+
+        <article className="flex flex-col rounded-xl border bg-card p-5">
+          <h3 className="text-lg font-semibold">{networkPlan.name}</h3>
+          <div className="mt-4">
+            <p className="font-display text-3xl font-semibold tracking-tight">
+              {networkPlan.priceLabel}
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Contratação por contato direto
+            </p>
+          </div>
+          <ul className="mt-5 flex-1 space-y-2.5 text-sm">
+            {networkPlan.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-2.5">
+                <Check
+                  className="mt-0.5 size-4 shrink-0 text-primary"
+                  aria-hidden
+                />
+                <span className="text-muted-foreground">{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <Button asChild className="mt-6 w-full" size="lg" variant="outline">
+            <a
+              href={networkPlan.contactHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+            >
+              Falar no WhatsApp
+            </a>
+          </Button>
+        </article>
       </div>
     </div>
   );
