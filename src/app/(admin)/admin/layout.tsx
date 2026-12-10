@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/app/theme-toggle";
 import { requireAdminPage } from "@/lib/admin/guard";
+import { prisma } from "@/lib/prisma";
 import { AdminNav } from "./_components/admin-nav";
 
 export const metadata: Metadata = {
@@ -17,6 +18,9 @@ export default async function AdminLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const admin = await requireAdminPage();
+  const hasOrg = !!(await prisma.member.findFirst({
+    where: { userId: admin.id },
+  }));
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -33,10 +37,10 @@ export default async function AdminLayout({
               {admin.email}
             </span>
             <Link
-              href="/dashboard"
+              href={hasOrg ? "/dashboard" : "/dashboard?createOrg=true"}
               className="text-sm text-primary hover:underline"
             >
-              Voltar ao app
+              {hasOrg ? "Voltar ao app" : "Criar oficina"}
             </Link>
             <ThemeToggle />
           </div>

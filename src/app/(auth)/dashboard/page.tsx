@@ -15,6 +15,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { Plate } from "@/components/app/plate";
 import { StatCard } from "@/components/app/stat-card";
 import { Button } from "@/components/ui/button";
+import { getAdmin } from "@/lib/admin/guard";
 import { getSession } from "@/lib/getSession";
 import { prisma } from "@/lib/prisma";
 import DashboardClient from "./dashboard-client";
@@ -86,7 +87,11 @@ async function getOrgStats(orgId: string) {
   }
 }
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ createOrg?: string }>;
+}) {
   const session = await getSession();
 
   if (!session?.user) {
@@ -94,6 +99,11 @@ export default async function DashboardPage() {
   }
 
   const hasOrg = await getHasOrg(session.user.id);
+  // Admin não precisa de oficina; ?createOrg=true ainda abre o cadastro
+  const { createOrg } = await searchParams;
+  if (!hasOrg && createOrg !== "true" && (await getAdmin())) {
+    redirect("/admin");
+  }
   const orgId = session.session.activeOrganizationId;
   const stats = orgId ? await getOrgStats(orgId) : null;
 
