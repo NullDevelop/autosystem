@@ -1,4 +1,5 @@
 import {
+  AlertTriangle,
   Ban,
   Building2,
   Gift,
@@ -12,7 +13,8 @@ import Link from "next/link";
 import { PageHeader } from "@/components/app/page-header";
 import { StatCard } from "@/components/app/stat-card";
 import { requireAdminPage } from "@/lib/admin/guard";
-import { getOverview } from "@/lib/admin/queries";
+import { getAttention, getOverview } from "@/lib/admin/queries";
+import { trialDaysLeft } from "@/lib/admin/status";
 import { PLANS } from "@/utils/plans";
 import {
   brl,
@@ -29,7 +31,10 @@ const EVENT_LABELS: Record<string, string> = {
 
 export default async function AdminOverviewPage() {
   await requireAdminPage();
-  const data = await getOverview();
+  const [data, attention] = await Promise.all([
+    getOverview(),
+    getAttention(),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -88,6 +93,12 @@ export default async function AdminOverviewPage() {
           tone="info"
         />
         <StatCard
+          label="Pagamento atrasado"
+          value={data.pastDueUsers}
+          icon={AlertTriangle}
+          tone="danger"
+        />
+        <StatCard
           label="Bloqueados"
           value={data.blockedUsers}
           icon={Ban}
@@ -112,6 +123,32 @@ export default async function AdminOverviewPage() {
           ))}
         </dl>
       </section>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <AttentionList
+          title="Testes terminando"
+          total={attention.endingSoonTotal}
+          href="/admin/usuarios?status=trial"
+          empty="Nenhum teste acabando nos próximos 7 dias."
+          items={attention.endingSoon.map((user) => {
+            const left = trialDaysLeft(user);
+            return {
+              user,
+              detail: `${left} ${left === 1 ? "dia" : "dias"}`,
+            };
+          })}
+        />
+        <AttentionList
+          title="Sem acesso"
+          total={attention.noAccessTotal}
+          href="/admin/usuarios?status=no_access"
+          empty="Todas as contas estão com acesso."
+          items={attention.noAccess.map((user) => ({
+            user,
+            detail: user.blockedAt ? "Bloqueado" : "Expirado",
+          }))}
+        />
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="signups-title" className="rounded-xl border bg-card p-4 sm:p-5">
@@ -182,5 +219,68 @@ export default async function AdminOverviewPage() {
         </section>
       </div>
     </div>
+  );
+}
+
+type AttentionUser = Awaited<
+  ReturnType<typeof getAttention>
+>["noAccess"][number];
+
+function AttentionList({
+  title,
+  total,
+  href,
+  empty,
+  items,
+}: {
+  title: string;
+  total: number;
+  href: string;
+  empty: string;
+  items: { user: AttentionUser; detail: string }[];
+}) {
+  return (
+    <section aria-label={title} className="rounded-xl border bg-card p-4 sm:p-5">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-base font-semibold">
+          {title} <span className="num text-muted-foreground">({total})</span>
+        </h2>
+        <Link href={href} className="text-sm text-primary hover:underline">
+          Ver todos
+        </Link>
+      </div>
+      <ul className="mt-3 divide-y">
+        {items.map(({ user, detail }) => {
+          const organization = user.members[0]?.organization;
+          return (
+            <li key={user.id}>
+              <Link
+                href={
+                  organization
+                    ? `/admin/oficinas/${organization.id}`
+                    : `/admin/usuarios?q=${encodeURIComponent(user.email)}`
+                }
+                className="flex items-center justify-between gap-3 py-2.5 hover:text-primary"
+              >
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-medium">
+                    {organization?.name ?? user.name ?? user.email}
+                  </span>
+                  <span className="block truncate text-sm text-muted-foreground">
+                    {user.email}
+                  </span>
+                </span>
+                <span className="shrink-0 text-sm text-muted-foreground">
+                  {detail}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+        {items.length === 0 && (
+          <li className="py-2.5 text-sm text-muted-foreground">{empty}</li>
+        )}
+      </ul>
+    </section>
   );
 }

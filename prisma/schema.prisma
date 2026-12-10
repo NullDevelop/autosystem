@@ -30,7 +30,7 @@ model User {
   // início do teste grátis: preenchido quando o e-mail é confirmado (senão vale createdAt)
   trialStartedAt     DateTime?
 
-  // "user" (padrão) ou "admin". Só pode ser alterado direto no banco (scripts/make-admin.mjs).
+  // "user" (padrão) ou "admin". O primeiro vem de scripts/make-admin.mjs; os demais, do painel.
   role      String    @default("user")
   blockedAt DateTime?
 

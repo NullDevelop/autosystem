@@ -5,7 +5,12 @@ export type AuditAction =
   | "GRANT_FREE_DAYS"
   | "CANCEL_SUBSCRIPTION"
   | "BLOCK_USER"
-  | "UNBLOCK_USER";
+  | "UNBLOCK_USER"
+  | "EXTEND_TRIAL"
+  | "GRANT_PAID_PERIOD"
+  | "UPDATE_SUBSCRIPTION"
+  | "GRANT_ADMIN"
+  | "REVOKE_ADMIN";
 
 /** Registra uma ação de administrador. Chamada depois que a ação deu certo. */
 export async function writeAudit(input: {

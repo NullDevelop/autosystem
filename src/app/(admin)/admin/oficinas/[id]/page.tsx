@@ -4,7 +4,8 @@ import { PageHeader } from "@/components/app/page-header";
 import { Badge } from "@/components/ui/badge";
 import { requireAdminPage } from "@/lib/admin/guard";
 import { getOrganizationDetail } from "@/lib/admin/queries";
-import { UserActions } from "../../_components/user-actions";
+import { isPaidActive } from "@/utils/permissions/access";
+import { AccountActions } from "../../_components/account-actions";
 import {
   AccessBadge,
   brl,
@@ -23,13 +24,14 @@ export default async function AdminOrganizationDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireAdminPage();
+  const admin = await requireAdminPage();
   const { id } = await params;
   const detail = await getOrganizationDetail(id);
   if (!detail) notFound();
 
   const { organization, paidIncome, recentBudgets } = detail;
   const counts = organization._count;
+  const owner = organization.members.find((m) => m.role === "owner")?.user;
 
   const facts = [
     ["CNPJ", organization.cnpj],
@@ -89,6 +91,23 @@ export default async function AdminOrganizationDetailPage({
         </section>
       </div>
 
+      {owner && (
+        <section
+          aria-labelledby="actions-title"
+          className="rounded-xl border bg-card p-4 sm:p-5"
+        >
+          <h2 id="actions-title" className="text-base font-semibold">
+            Ações de gestão
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Valem para a conta do responsável: {owner.name || owner.email}.
+          </p>
+          <div className="mt-2">
+            <AccountActions user={owner} adminId={admin.id} />
+          </div>
+        </section>
+      )}
+
       <section aria-labelledby="members-title" className="space-y-3">
         <h2 id="members-title" className="text-base font-semibold">
           Membros
@@ -108,7 +127,7 @@ export default async function AdminOrganizationDetailPage({
                     subscription={subscription}
                     blocked={Boolean(user.blockedAt)}
                   />
-                  {subscription?.status === "active" && (
+                  {subscription && isPaidActive(subscription) && (
                     <PlanBadge plan={subscription.plan} />
                   )}
                 </div>
@@ -131,18 +150,14 @@ export default async function AdminOrganizationDetailPage({
                     <dd>{formatDate(subscription?.bonusUntil)}</dd>
                   </div>
                 </dl>
-                <details className="mt-2 border-t pt-2">
-                  <summary className="cursor-pointer text-sm font-medium text-primary">
-                    Gerenciar
-                  </summary>
-                  <UserActions
-                    userId={user.id}
-                    email={user.email}
-                    blocked={Boolean(user.blockedAt)}
-                    hasActiveSubscription={subscription?.status === "active"}
-                    isAdmin={user.role === "admin"}
-                  />
-                </details>
+                {user.id !== owner?.id && (
+                  <details className="mt-2 border-t pt-2">
+                    <summary className="cursor-pointer text-sm font-medium text-primary">
+                      Gerenciar
+                    </summary>
+                    <AccountActions user={user} adminId={admin.id} />
+                  </details>
+                )}
               </li>
             );
           })}

@@ -5,8 +5,8 @@ import { prisma } from "@/lib/prisma";
 /**
  * Acesso de administrador.
  *
- * O papel é lido do BANCO a cada chamada (não da sessão em cache) e só pode ser
- * definido direto no banco (scripts/make-admin.mjs). Toda página e toda ação do
+ * O papel é lido do BANCO a cada chamada (não da sessão em cache). O primeiro
+ * administrador é definido no banco (scripts/make-admin.mjs); os demais, no painel. Toda página e toda ação do
  * painel chamam um destes guardas: o layout sozinho não protege server actions.
  */
 

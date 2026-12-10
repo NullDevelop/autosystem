@@ -14,26 +14,42 @@ import {
 import { requireAdminPage } from "@/lib/admin/guard";
 import { parsePage, totalPages } from "@/lib/admin/metrics";
 import { listUsers } from "@/lib/admin/queries";
-import { UserActions } from "../_components/user-actions";
+import { parseAccessFilter, parsePlanFilter } from "@/lib/admin/status";
+import { isPaidActive } from "@/utils/permissions/access";
+import { AccountActions } from "../_components/account-actions";
 import {
   AccessBadge,
+  AccountFilters,
   formatDate,
   Pagination,
   PlanBadge,
   SearchForm,
 } from "../_components/admin-ui";
 
-type SearchParams = Promise<{ q?: string; page?: string }>;
+type SearchParams = Promise<{
+  q?: string;
+  status?: string;
+  plan?: string;
+  page?: string;
+}>;
 
 export default async function AdminUsersPage({
   searchParams,
 }: {
   searchParams: SearchParams;
 }) {
-  await requireAdminPage();
+  const admin = await requireAdminPage();
   const params = await searchParams;
   const { page, skip, take } = parsePage(params.page);
-  const { items, total } = await listUsers({ q: params.q, skip, take });
+  const status = parseAccessFilter(params.status);
+  const plan = parsePlanFilter(params.plan);
+  const { items, total } = await listUsers({
+    q: params.q,
+    status,
+    plan,
+    skip,
+    take,
+  });
 
   return (
     <div className="space-y-5">
@@ -46,7 +62,9 @@ export default async function AdminUsersPage({
         action="/admin/usuarios"
         defaultValue={params.q}
         placeholder="Buscar por nome ou e-mail"
-      />
+      >
+        <AccountFilters status={status} plan={plan} />
+      </SearchForm>
 
       {items.length === 0 ? (
         <EmptyState
@@ -108,22 +126,16 @@ export default async function AdminUsersPage({
                     </TableCell>
                     <TableCell>
                       <PlanBadge
-                        plan={subscription?.status === "active" ? subscription.plan : null}
+                        plan={isPaidActive(subscription) ? subscription?.plan : null}
                       />
                     </TableCell>
                     <TableCell>{formatDate(user.createdAt)}</TableCell>
-                    <TableCell className="min-w-56">
+                    <TableCell className="min-w-72">
                       <details>
                         <summary className="cursor-pointer text-sm font-medium text-primary">
                           Abrir
                         </summary>
-                        <UserActions
-                          userId={user.id}
-                          email={user.email}
-                          blocked={Boolean(user.blockedAt)}
-                          hasActiveSubscription={subscription?.status === "active"}
-                          isAdmin={user.role === "admin"}
-                        />
+                        <AccountActions user={user} adminId={admin.id} />
                       </details>
                     </TableCell>
                   </TableRow>
@@ -139,7 +151,7 @@ export default async function AdminUsersPage({
         page={page}
         pages={totalPages(total)}
         total={total}
-        params={{ q: params.q }}
+        params={{ q: params.q, status, plan }}
       />
     </div>
   );

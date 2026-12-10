@@ -1,6 +1,6 @@
 import { addDays, differenceInDays, isAfter } from "date-fns";
 import { prisma } from "@/lib/prisma";
-import { getTrialStart } from "./access";
+import { getTrialStart, isPaidActive } from "./access";
 import { TRIAL_DAYS } from "./trial-limits";
 
 export async function checkSubscription(userId: string) {
@@ -21,7 +21,7 @@ export async function checkSubscription(userId: string) {
     };
   }
 
-  if (user.subscription && user.subscription.status === "active") {
+  if (user.subscription && isPaidActive(user.subscription)) {
     return {
       subscriptionStatus: "ACTIVE",
       message: "Você já tem uma assinatura ativa",

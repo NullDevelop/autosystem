@@ -38,7 +38,7 @@ export function UserActions({
   }
 
   return (
-    <div className="flex flex-col gap-3 py-2">
+    <div className="flex flex-col gap-3 border-t pt-3">
       <div className="flex items-center gap-2">
         <Input
           type="number"

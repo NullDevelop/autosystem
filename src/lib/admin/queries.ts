@@ -1,8 +1,15 @@
 import { subDays } from "date-fns";
-import type { Prisma } from "@/generated/prisma/client";
+import type { Plan, Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { TRIAL_DAYS } from "@/utils/permissions/trial-limits";
 import { computeMrr, countByPlan } from "./metrics";
+import {
+  type AccessFilter,
+  accessWhere,
+  ENDING_SOON_DAYS,
+  notPaidWhere,
+  paidWhere,
+} from "./status";
 
 /**
  * Consultas do painel administrativo.
@@ -13,15 +20,12 @@ import { computeMrr, countByPlan } from "./metrics";
 
 type Paging = { skip: number; take: number };
 
-const NOT_ACTIVE: Prisma.SubscriptionWhereInput = {
-  OR: [{ status: null }, { status: { not: "active" } }],
-};
-
 export async function getOverview() {
   const now = new Date();
   const trialCutoff = subDays(now, TRIAL_DAYS);
   const since30 = subDays(now, 30);
   const paid = { type: { in: ["completed", "renewed"] } };
+  const notPaid = notPaidWhere(now);
 
   const [
     totalUsers,
@@ -34,6 +38,7 @@ export async function getOverview() {
     blockedUsers,
     referredUsers,
     rewardedUsers,
+    pastDueUsers,
     revenue30,
     revenueTotal,
     recentUsers,
@@ -44,7 +49,7 @@ export async function getOverview() {
     prisma.organization.count(),
     prisma.organization.count({ where: { createdAt: { gte: since30 } } }),
     prisma.subscription.findMany({
-      where: { status: "active" },
+      where: paidWhere(now),
       select: { plan: true, pendingInterval: true },
     }),
     prisma.user.count({
@@ -59,18 +64,19 @@ export async function getOverview() {
           {
             OR: [
               { subscription: { is: null } },
-              { subscription: { is: NOT_ACTIVE } },
+              { subscription: { is: notPaid } },
             ],
           },
         ],
       },
     }),
     prisma.subscription.count({
-      where: { bonusUntil: { gt: now }, ...NOT_ACTIVE },
+      where: { bonusUntil: { gt: now }, ...notPaid },
     }),
     prisma.user.count({ where: { blockedAt: { not: null } } }),
     prisma.user.count({ where: { referredById: { not: null } } }),
     prisma.user.count({ where: { referralRewardedAt: { not: null } } }),
+    prisma.user.count({ where: accessWhere("past_due", now) }),
     prisma.billingEvent.aggregate({
       _sum: { amount: true },
       where: { ...paid, createdAt: { gte: since30 } },
@@ -97,6 +103,7 @@ export async function getOverview() {
     blockedUsers,
     referredUsers,
     rewardedUsers,
+    pastDueUsers,
     revenue30Cents: revenue30._sum.amount ?? 0,
     revenueTotalCents: revenueTotal._sum.amount ?? 0,
     recentUsers,
@@ -104,13 +111,90 @@ export async function getOverview() {
   };
 }
 
+/** Listas da visão geral que pedem ação: teste acabando e contas sem acesso. */
+export async function getAttention() {
+  const now = new Date();
+  const select = {
+    id: true,
+    name: true,
+    email: true,
+    createdAt: true,
+    trialStartedAt: true,
+    blockedAt: true,
+    members: {
+      take: 1,
+      select: { organization: { select: { id: true, name: true } } },
+    },
+  } satisfies Prisma.UserSelect;
+
+  const endingWhere: Prisma.UserWhereInput = {
+    AND: [
+      accessWhere("trial", now),
+      // começou há pelo menos (30 - 7) dias: faltam no máximo 7
+      {
+        OR: [
+          {
+            trialStartedAt: {
+              lte: subDays(now, TRIAL_DAYS - ENDING_SOON_DAYS),
+            },
+          },
+          {
+            trialStartedAt: null,
+            createdAt: { lte: subDays(now, TRIAL_DAYS - ENDING_SOON_DAYS) },
+          },
+        ],
+      },
+    ],
+  };
+  const noAccessWhere = accessWhere("no_access", now);
+
+  const [endingSoon, endingSoonTotal, noAccess, noAccessTotal] =
+    await Promise.all([
+      prisma.user.findMany({ where: endingWhere, select }),
+      prisma.user.count({ where: endingWhere }),
+      prisma.user.findMany({
+        where: noAccessWhere,
+        orderBy: { createdAt: "desc" },
+        take: 6,
+        select,
+      }),
+      prisma.user.count({ where: noAccessWhere }),
+    ]);
+
+  // o início do teste pode estar em duas colunas, então a ordem é feita aqui
+  const start = (u: { trialStartedAt: Date | null; createdAt: Date }) =>
+    (u.trialStartedAt ?? u.createdAt).getTime();
+
+  return {
+    endingSoon: [...endingSoon].sort((a, b) => start(a) - start(b)).slice(0, 6),
+    endingSoonTotal,
+    noAccess,
+    noAccessTotal,
+  };
+}
+
+type Filters = { q?: string; status?: AccessFilter; plan?: Plan };
+
+/** Filtros de situação e plano, aplicados sobre a conta do usuário. */
+function userFilters({ status, plan }: Filters): Prisma.UserWhereInput[] {
+  const now = new Date();
+  const where: Prisma.UserWhereInput[] = [];
+  if (status) where.push(accessWhere(status, now));
+  if (plan) {
+    where.push({ subscription: { is: { ...paidWhere(now), plan } } });
+  }
+  return where;
+}
+
 export async function listOrganizations({
   q,
+  status,
+  plan,
   skip,
   take,
-}: Paging & { q?: string }) {
+}: Paging & Filters) {
   const term = q?.trim();
-  const where: Prisma.OrganizationWhereInput = term
+  const search: Prisma.OrganizationWhereInput = term
     ? {
         OR: [
           { name: { contains: term, mode: "insensitive" } },
@@ -126,6 +210,14 @@ export async function listOrganizations({
         ],
       }
     : {};
+  const owner = userFilters({ status, plan });
+  // a assinatura é da pessoa: a oficina herda a situação do dono
+  const where: Prisma.OrganizationWhereInput = owner.length
+    ? {
+        ...search,
+        AND: [{ members: { some: { role: "owner", user: { AND: owner } } } }],
+      }
+    : search;
 
   const [items, total] = await Promise.all([
     prisma.organization.findMany({
@@ -193,9 +285,15 @@ export async function getOrganizationDetail(id: string) {
   };
 }
 
-export async function listUsers({ q, skip, take }: Paging & { q?: string }) {
+export async function listUsers({
+  q,
+  status,
+  plan,
+  skip,
+  take,
+}: Paging & Filters) {
   const term = q?.trim();
-  const where: Prisma.UserWhereInput = term
+  const search: Prisma.UserWhereInput = term
     ? {
         OR: [
           { email: { contains: term, mode: "insensitive" } },
@@ -203,6 +301,10 @@ export async function listUsers({ q, skip, take }: Paging & { q?: string }) {
         ],
       }
     : {};
+  const filters = userFilters({ status, plan });
+  const where: Prisma.UserWhereInput = filters.length
+    ? { ...search, AND: filters }
+    : search;
 
   const [items, total] = await Promise.all([
     prisma.user.findMany({
@@ -247,7 +349,7 @@ export async function listSubscriptions({
   const now = new Date();
   const where: Prisma.SubscriptionWhereInput =
     filter === "active"
-      ? { status: "active" }
+      ? paidWhere(now)
       : filter === "canceled"
         ? { status: "canceled" }
         : filter === "bonus"

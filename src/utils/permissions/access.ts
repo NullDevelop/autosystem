@@ -28,6 +28,27 @@ type SubscriptionAccessFields = Pick<
 >;
 
 /**
+ * Assinatura que vale como paga. Com cobrança na AbacatePay, quem manda é o status
+ * (o webhook cancela). Sem cobrança (liberada pelo painel), vale até o vencimento.
+ */
+export function isPaidActive(
+  subscription:
+    | {
+        status: string | null;
+        currentPeriodEnd: Date | string | null;
+        abacatepaySubscriptionId: string | null;
+      }
+    | null
+    | undefined,
+  now: Date = new Date(),
+) {
+  if (subscription?.status !== "active") return false;
+  if (subscription.abacatepaySubscriptionId) return true;
+  const end = subscription.currentPeriodEnd;
+  return !end || isAfter(new Date(end), now);
+}
+
+/**
  * Fonte única para decidir o acesso do usuário:
  * assinatura paga > meses grátis de indicação > trial de TRIAL_DAYS > expirado.
  */
@@ -36,7 +57,7 @@ export function resolveAccess(
   subscription: SubscriptionAccessFields | null | undefined,
   now: Date = new Date(),
 ): Access {
-  if (subscription?.status === "active") {
+  if (subscription && isPaidActive(subscription, now)) {
     return {
       kind: "ACTIVE",
       plan: subscription.plan,

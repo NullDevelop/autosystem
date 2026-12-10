@@ -214,7 +214,17 @@ describe("listUsers", () => {
 describe("assinaturas: filtros", () => {
   it.each([
     ["all", {}],
-    ["active", { status: "active" }],
+    [
+      "active",
+      {
+        status: "active",
+        OR: [
+          { abacatepaySubscriptionId: { not: null } },
+          { currentPeriodEnd: null },
+          { currentPeriodEnd: { gt: NOW } },
+        ],
+      },
+    ],
     ["canceled", { status: "canceled" }],
     ["bonus", { bonusUntil: { gt: NOW } }],
   ] as const)("filtro %s", async (filter, where) => {

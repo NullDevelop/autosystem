@@ -19,6 +19,7 @@ import {
   type SubscriptionFilter,
 } from "@/lib/admin/queries";
 import { cn } from "@/lib/utils";
+import { isPaidActive } from "@/utils/permissions/access";
 import { formatDate, Pagination, PlanBadge } from "../_components/admin-ui";
 
 type SearchParams = Promise<{ filter?: string; page?: string }>;
@@ -30,8 +31,15 @@ const FILTERS: { value: SubscriptionFilter; label: string }[] = [
   { value: "bonus", label: "Com meses grátis" },
 ];
 
-function StatusBadge({ status }: { status: string | null }) {
-  if (status === "active") return <Badge variant="success">Ativa</Badge>;
+function StatusBadge({
+  status,
+  paid,
+}: {
+  status: string | null;
+  paid: boolean;
+}) {
+  if (paid) return <Badge variant="success">Ativa</Badge>;
+  if (status === "active") return <Badge variant="warning">Vencida</Badge>;
   if (status === "canceled") return <Badge variant="danger">Cancelada</Badge>;
   return <Badge variant="neutral">Sem pagamento</Badge>;
 }
@@ -100,10 +108,10 @@ export default async function AdminSubscriptionsPage({
                     <p className="text-xs text-muted-foreground">{sub.user.email}</p>
                   </TableCell>
                   <TableCell>
-                    <StatusBadge status={sub.status} />
+                    <StatusBadge status={sub.status} paid={isPaidActive(sub)} />
                   </TableCell>
                   <TableCell>
-                    <PlanBadge plan={sub.status === "active" ? sub.plan : null} />
+                    <PlanBadge plan={isPaidActive(sub) ? sub.plan : null} />
                   </TableCell>
                   <TableCell>
                     {sub.pendingInterval === "yearly"

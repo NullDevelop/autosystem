@@ -21,6 +21,11 @@ const ACTION_LABELS: Record<string, string> = {
   CANCEL_SUBSCRIPTION: "Assinatura cancelada",
   BLOCK_USER: "Usuário bloqueado",
   UNBLOCK_USER: "Usuário desbloqueado",
+  EXTEND_TRIAL: "Teste estendido",
+  GRANT_PAID_PERIOD: "Meses pagos liberados",
+  UPDATE_SUBSCRIPTION: "Plano ou situação alterados",
+  GRANT_ADMIN: "Administrador adicionado",
+  REVOKE_ADMIN: "Administrador removido",
 };
 
 export default async function AdminAuditPage({

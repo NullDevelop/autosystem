@@ -4,8 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Plan } from "@/generated/prisma/client";
+import { ACCESS_FILTERS } from "@/lib/admin/status";
 import { resolveAccess } from "@/utils/permissions/access";
 import { PLANS } from "@/utils/plans";
+import { SELECT_CLASS } from "./select-class";
 
 export const brl = (reais: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
@@ -74,13 +76,21 @@ export function SearchForm({
   action,
   defaultValue,
   placeholder,
+  children,
 }: {
   action: string;
   defaultValue?: string;
   placeholder: string;
+  /** filtros extras enviados junto com a busca */
+  children?: React.ReactNode;
 }) {
   return (
-    <form action={action} method="get" className="flex gap-2" role="search">
+    <form
+      action={action}
+      method="get"
+      className="flex flex-col gap-2 sm:flex-row"
+      role="search"
+    >
       <div className="relative flex-1">
         <Search
           className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -95,10 +105,50 @@ export function SearchForm({
           className="pl-9"
         />
       </div>
+      {children}
       <Button type="submit" variant="outline">
         Buscar
       </Button>
     </form>
+  );
+}
+
+export function AccountFilters({
+  status,
+  plan,
+}: {
+  status?: string;
+  plan?: string;
+}) {
+  return (
+    <>
+      <select
+        name="status"
+        defaultValue={status ?? ""}
+        aria-label="Situação"
+        className={SELECT_CLASS}
+      >
+        <option value="">Todas as situações</option>
+        {ACCESS_FILTERS.map((filter) => (
+          <option key={filter.value} value={filter.value}>
+            {filter.label}
+          </option>
+        ))}
+      </select>
+      <select
+        name="plan"
+        defaultValue={plan ?? ""}
+        aria-label="Plano"
+        className={SELECT_CLASS}
+      >
+        <option value="">Todos os planos</option>
+        {(["BASIC", "PLUS", "PROFESSIONAL"] as const).map((value) => (
+          <option key={value} value={value}>
+            {PLANS[value].name}
+          </option>
+        ))}
+      </select>
+    </>
   );
 }
 

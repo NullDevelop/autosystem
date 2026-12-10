@@ -13,15 +13,23 @@ import {
 import { requireAdminPage } from "@/lib/admin/guard";
 import { parsePage, totalPages } from "@/lib/admin/metrics";
 import { listOrganizations } from "@/lib/admin/queries";
+import { parseAccessFilter, parsePlanFilter } from "@/lib/admin/status";
+import { isPaidActive } from "@/utils/permissions/access";
 import {
   AccessBadge,
+  AccountFilters,
   formatDate,
   Pagination,
   PlanBadge,
   SearchForm,
 } from "../_components/admin-ui";
 
-type SearchParams = Promise<{ q?: string; page?: string }>;
+type SearchParams = Promise<{
+  q?: string;
+  status?: string;
+  plan?: string;
+  page?: string;
+}>;
 
 export default async function AdminOrganizationsPage({
   searchParams,
@@ -31,7 +39,15 @@ export default async function AdminOrganizationsPage({
   await requireAdminPage();
   const params = await searchParams;
   const { page, skip, take } = parsePage(params.page);
-  const { items, total } = await listOrganizations({ q: params.q, skip, take });
+  const status = parseAccessFilter(params.status);
+  const plan = parsePlanFilter(params.plan);
+  const { items, total } = await listOrganizations({
+    q: params.q,
+    status,
+    plan,
+    skip,
+    take,
+  });
 
   return (
     <div className="space-y-5">
@@ -44,7 +60,9 @@ export default async function AdminOrganizationsPage({
         action="/admin/oficinas"
         defaultValue={params.q}
         placeholder="Buscar por nome, CNPJ ou e-mail do responsável"
-      />
+      >
+        <AccountFilters status={status} plan={plan} />
+      </SearchForm>
 
       {items.length === 0 ? (
         <EmptyState
@@ -107,8 +125,8 @@ export default async function AdminOrganizationsPage({
                     <TableCell>
                       <PlanBadge
                         plan={
-                          owner?.subscription?.status === "active"
-                            ? owner.subscription.plan
+                          isPaidActive(owner?.subscription)
+                            ? owner?.subscription?.plan
                             : null
                         }
                       />
@@ -136,7 +154,7 @@ export default async function AdminOrganizationsPage({
         page={page}
         pages={totalPages(total)}
         total={total}
-        params={{ q: params.q }}
+        params={{ q: params.q, status, plan }}
       />
     </div>
   );

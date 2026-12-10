@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Calendar, CreditCard, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { isPaidActive } from "@/utils/permissions/access";
 
 interface CurrentPlanInfoProps {
   // biome-ignore lint/suspicious/noExplicitAny: formato da assinatura vem do Prisma
@@ -17,7 +18,7 @@ export function CurrentPlanInfo({ subscription }: CurrentPlanInfoProps) {
     ? new Date(subscription.currentPeriodEnd)
     : null;
   const amount = subscription.planDetails?.price.monthly || 0;
-  const isActive = subscription.status === "active";
+  const isActive = isPaidActive(subscription);
 
   return (
     <section
