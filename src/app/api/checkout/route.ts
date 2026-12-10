@@ -64,28 +64,43 @@ export async function POST(request: Request) {
       where: { userId },
     });
 
-    let customerId = existing?.abacatepayCustomerId;
-    if (!customerId) {
+    const newCustomerId = async () => {
       const customer = await createCustomer({
         email: session.user.email,
         name: session.user.name || undefined,
         userId,
       });
-      customerId = customer.id;
-    }
+      return customer.id;
+    };
+
+    const savedCustomerId = existing?.abacatepayCustomerId;
+    let customerId = savedCustomerId || (await newCustomerId());
 
     const origin =
       process.env.NEXT_PUBLIC_APP_URL ||
       request.headers.get("origin") ||
       "http://localhost:3000";
 
-    const checkout = await createSubscriptionCheckout({
-      productId,
-      customerId,
-      externalId: userId,
-      completionUrl: `${origin}/dashboard/plans/success`,
-      returnUrl: `${origin}/dashboard/plans`,
-      metadata: { userId, planSlug: plan.slug, billingInterval },
+    const createCheckout = () =>
+      createSubscriptionCheckout({
+        productId,
+        customerId,
+        externalId: userId,
+        completionUrl: `${origin}/dashboard/plans/success`,
+        returnUrl: `${origin}/dashboard/plans`,
+        metadata: { userId, planSlug: plan.slug, billingInterval },
+      });
+
+    const checkout = await createCheckout().catch(async (error: unknown) => {
+      // O ID salvo pode ser de outro ambiente (chave de teste) ou ter sido apagado
+      const staleCustomer =
+        savedCustomerId &&
+        error instanceof Error &&
+        error.message.includes("Customer not found");
+      if (!staleCustomer) throw error;
+
+      customerId = await newCustomerId();
+      return createCheckout();
     });
 
     // O plano só vira "ativo" quando o webhook confirma o pagamento

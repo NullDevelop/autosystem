@@ -121,6 +121,55 @@ describe("criação do checkout", () => {
     );
   });
 
+  it("recria o cliente quando a AbacatePay não reconhece o ID salvo", async () => {
+    prismaMock.subscription.findUnique.mockResolvedValue({
+      abacatepayCustomerId: "cust_antigo",
+    });
+    vi.mocked(createSubscriptionCheckout).mockRejectedValueOnce(
+      new Error("AbacatePay /subscriptions/create falhou (400): Customer not found"),
+    );
+
+    const res = await POST(request({ planSlug: "PLUS", billingInterval: "monthly" }));
+
+    expect(res.status).toBe(200);
+    expect(createCustomer).toHaveBeenCalledTimes(1);
+    expect(createSubscriptionCheckout).toHaveBeenLastCalledWith(
+      expect.objectContaining({ customerId: "cust_new" }),
+    );
+    expect(prismaMock.subscription.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        update: expect.objectContaining({ abacatepayCustomerId: "cust_new" }),
+      }),
+    );
+  });
+
+  it("não recria o cliente por outros erros", async () => {
+    prismaMock.subscription.findUnique.mockResolvedValue({
+      abacatepayCustomerId: "cust_existing",
+    });
+    vi.mocked(createSubscriptionCheckout).mockRejectedValue(
+      new Error("AbacatePay /subscriptions/create falhou (400): Product not found"),
+    );
+
+    const res = await POST(request({ planSlug: "PLUS", billingInterval: "monthly" }));
+
+    expect(res.status).toBe(500);
+    expect(createCustomer).not.toHaveBeenCalled();
+    expect(createSubscriptionCheckout).toHaveBeenCalledTimes(1);
+  });
+
+  it("não tenta de novo se o cliente recém-criado também não for encontrado", async () => {
+    vi.mocked(createSubscriptionCheckout).mockRejectedValue(
+      new Error("AbacatePay /subscriptions/create falhou (400): Customer not found"),
+    );
+
+    const res = await POST(request({ planSlug: "PLUS", billingInterval: "monthly" }));
+
+    expect(res.status).toBe(500);
+    expect(createCustomer).toHaveBeenCalledTimes(1);
+    expect(createSubscriptionCheckout).toHaveBeenCalledTimes(1);
+  });
+
   it("monta URLs de retorno a partir de NEXT_PUBLIC_APP_URL", async () => {
     await POST(request({ planSlug: "BASIC", billingInterval: "yearly" }));
 
